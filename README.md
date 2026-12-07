@@ -1,14 +1,17 @@
 # 🛍️ MoShop – Full-Stack E-commerce Website
 
-MoShop is a modern, responsive, full-stack e-commerce web application built using Next.js and JavaScript. The platform allows customers to explore products, browse categories, manage shopping carts, add products to their wishlist, place orders, and make secure online payments.
+MoShop is a modern, responsive, full-stack e-commerce web application built using Next.js and JavaScript.
 
-It also provides an admin dashboard to manage products, categories, customers, orders, and sales.
+Customers will be able to explore products, browse categories, manage shopping carts, add products to wishlists, place orders, and make secure online payments.
+
+The application will also provide an admin dashboard to manage products, categories, customers, orders, and sales.
 
 ---
 
 ## 🚀 Technology Stack
 
 ### Frontend
+
 - Next.js (App Router)
 - React.js
 - JavaScript (ES6+)
@@ -16,6 +19,7 @@ It also provides an admin dashboard to manage products, categories, customers, o
 - Lucide React
 
 ### Backend
+
 - Next.js API Route Handlers
 - Node.js
 - JWT Authentication
@@ -23,54 +27,71 @@ It also provides an admin dashboard to manage products, categories, customers, o
 - Zod Validation
 
 ### Database
-- PostgreSQL
+
+- PostgreSQL (Neon Cloud Database)
 - Prisma ORM
 
 ### Payment Integration
+
 - Razorpay
 
 ### Package Manager
+
 - pnpm
 
 ---
 
-# 📌 Project Development Status
+## 📌 Project Development Status
 
-| No. | Development Phase | Status |
-|---|---|---|
-| 1 | Next.js Project Setup | ✅ Completed |
-| 2 | Folder Structure Setup | ⏳ Pending |
-| 3 | Global Styling Setup | ⏳ Pending |
-| 4 | Navbar and Footer | ⏳ Pending |
-| 5 | Login and Register UI | ⏳ Pending |
-| 6 | Home Page UI | ⏳ Pending |
-| 7 | Shop and Products UI | ⏳ Pending |
-| 8 | Categories UI | ⏳ Pending |
-| 9 | Product Details UI | ⏳ Pending |
-| 10 | Cart Functionality | ⏳ Pending |
-| 11 | Wishlist Functionality | ⏳ Pending |
-| 12 | User Profile and Orders | ⏳ Pending |
-| 13 | PostgreSQL Configuration | ⏳ Pending |
-| 14 | Prisma ORM Integration | ⏳ Pending |
-| 15 | Database Models and Relations | ⏳ Pending |
-| 16 | Authentication APIs | ⏳ Pending |
-| 17 | Product and Category APIs | ⏳ Pending |
-| 18 | Cart and Wishlist APIs | ⏳ Pending |
-| 19 | Order Management APIs | ⏳ Pending |
-| 20 | Razorpay Integration | ⏳ Pending |
-| 21 | Admin Dashboard | ⏳ Pending |
-| 22 | Testing and Validation | ⏳ Pending |
-| 23 | Deployment | ⏳ Pending |
+| No. | Development Phase                  | Status       |
+| --- | ---------------------------------- | ------------ |
+| 1   | Next.js Project Setup              | ✅ Completed |
+| 2   | Neon Project Creation              | ✅ Completed |
+| 3   | Neon Connection Strings Obtained   | ✅ Completed |
+| 4   | Neon + Prisma Database Integration | ⏳ Pending   |
+| 5   | Prisma ORM Installation            | ⏳ Pending   |
+| 6   | Prisma Configuration for Neon      | ⏳ Pending   |
+| 7   | Prisma Database Connection Code    | ⏳ Pending   |
+| 8   | Database Connection Testing        | ⏳ Pending   |
+| 9   | Folder Structure Setup             | ⏳ Pending   |
+| 10  | Global Styling Setup               | ⏳ Pending   |
+| 11  | Navbar and Footer                  | ⏳ Pending   |
+| 12  | Login and Register UI              | ⏳ Pending   |
+| 13  | Home Page UI                       | ⏳ Pending   |
+| 14  | Shop and Products UI               | ⏳ Pending   |
+| 15  | Categories UI                      | ⏳ Pending   |
+| 16  | Product Details UI                 | ⏳ Pending   |
+| 17  | Cart Functionality                 | ⏳ Pending   |
+| 18  | Wishlist Functionality             | ⏳ Pending   |
+| 19  | User Profile and Orders            | ⏳ Pending   |
+| 20  | Database Models and Relations      | ⏳ Pending   |
+| 21  | Authentication APIs                | ⏳ Pending   |
+| 22  | Product and Category APIs          | ⏳ Pending   |
+| 23  | Cart and Wishlist APIs             | ⏳ Pending   |
+| 24  | Order Management APIs              | ⏳ Pending   |
+| 25  | Razorpay Integration               | ⏳ Pending   |
+| 26  | Admin Dashboard                    | ⏳ Pending   |
+| 27  | Testing and Validation             | ⏳ Pending   |
+| 28  | Deployment                         | ⏳ Pending   |
 
-**Current Progress:** Initial Next.js project setup completed. Other features are yet to be implemented.
+### Current Progress
+
+- Next.js project created successfully.
+- Neon account and MoShop project created successfully.
+- Neon PostgreSQL database created successfully.
+- Pooled and direct Neon connection strings obtained.
+- Prisma ORM installation and configuration are pending.
+- Actual database connection code has not been written yet.
+- Database connection testing is pending.
+
+**Important:** We will mark Neon + Prisma Database Integration as completed only after installing Prisma, configuring Neon, writing the connection code, and successfully testing the database connection.
 
 ---
 
-# 📁 Project Folder Structure
+## 📁 Project Folder Structure
 
 ```text
 moshop/
-│
 ├── public/
 │   ├── images/
 │   │   ├── banners/
@@ -182,6 +203,7 @@ moshop/
 │       ├── formatPrice.js
 │       └── apiResponse.js
 │
+├── prisma.config.ts
 ├── .env
 ├── .env.example
 ├── .gitignore
@@ -191,26 +213,28 @@ moshop/
 └── README.md
 ```
 
+_This is the planned folder structure. Files and folders will be created gradually during development. Prisma configuration files may vary depending on the installed Prisma version._
+
 ---
 
 # ⚙️ Complete Project Setup
 
 ## Step 1: Create Next.js Project
 
-Create the project using pnpm.
+Run the following command:
 
 ```bash
 pnpm create next-app@latest moshop --js --tailwind --eslint --app --src-dir --import-alias "@/*"
 ```
 
-Selected configurations:
+### Selected Configurations
 
 - JavaScript: Yes
 - Tailwind CSS: Yes
 - ESLint: Yes
 - App Router: Yes
 - src Directory: Yes
-- Import Alias: @/*
+- Import Alias: @/\*
 
 **Status: Completed**
 
@@ -236,147 +260,124 @@ Open the browser:
 
 http://localhost:3000
 
-**Status: Initial project setup completed.**
+**Status: Initial Next.js project created successfully.**
 
 ---
 
-# 🎨 Frontend Development
+# 🗄️ Neon PostgreSQL Database Setup
 
-## Step 5: Create Folder Structure
+## Step 5: Create Neon Account
 
-Create the following folders inside src:
+Visit:
 
-- components
-- context
-- hooks
-- lib
-- services
-- validators
-- utils
+https://neon.com/
 
-Create the page directories inside app according to the project structure.
+Create an account and sign in.
 
-## Step 6: Install Frontend Packages
+## Step 6: Create Neon Project
 
-```bash
-pnpm add lucide-react
-```
+### Project Configuration
 
-## Step 7: Configure Global Styling
+| Setting       | Value                          |
+| ------------- | ------------------------------ |
+| Project Name  | MoShop                         |
+| Region        | AWS Asia Pacific 1 (Singapore) |
+| Database      | PostgreSQL                     |
+| Branch        | production                     |
+| Database Name | neondb                         |
+| Role          | neondb_owner                   |
+| Plan          | Free                           |
 
-Configure:
+**Status: Neon Project Created Successfully.**
 
-- Primary and secondary colors
-- Typography
-- Background colors
-- Button styles
-- Input styles
-- Responsive breakpoints
-- Reusable UI styles
+## Step 7: Get Neon Connection Strings
 
-## Step 8: Build Navbar and Footer
+Open your Neon project and click **Connect**.
 
-Develop:
+Get two connection strings:
 
-- Logo
-- Navigation links
-- Search bar
-- Shopping cart icon
-- Wishlist icon
-- User profile menu
-- Mobile navigation
-- Footer sections
+1. Pooled connection string for application database queries.
+2. Direct connection string for Prisma migrations.
 
-## Step 9: Build Authentication Pages
+### Connection String Configuration
 
-Develop:
-
-- Login page
-- Registration page
-- Forgot password page
-- Reset password page
-- Form validation
-
-## Step 10: Build Home Page
-
-Develop the following sections:
-
-- Hero banner
-- Shop by categories
-- Trending products
-- Best sellers
-- Special offers
-- New arrivals
-- Featured products
-- Customer testimonials
-- Newsletter subscription
-
-## Step 11: Build Shop and Product Pages
-
-Develop:
-
-- All products page
-- Product listing
-- Product details
-- Product images
-- Product search
-- Category filters
-- Price filters
-- Sorting
-- Product ratings
-
-## Step 12: Build Shopping Features
-
-Develop:
-
-- Shopping cart
-- Add to cart
-- Remove from cart
-- Update quantity
-- Wishlist
-- Move wishlist items to cart
-
-## Step 13: Build User Account Pages
-
-Develop:
-
-- User profile
-- Edit profile
-- Saved addresses
-- My orders
-- Order details
-- Order tracking
-
----
-
-# 🗄️ Backend and Database Development
-
-## Step 14: Install Prisma
-
-```bash
-pnpm add @prisma/client
-pnpm add -D prisma
-```
-
-## Step 15: Initialize PostgreSQL
-
-```bash
-pnpm exec prisma init --datasource-provider postgresql
-```
-
-## Step 16: Configure Environment Variables
-
-Create your PostgreSQL database named moshop.
-
-Configure `.env`:
+The following environment variables will be used:
 
 ```env
-DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/moshop"
+DATABASE_URL="YOUR_NEON_POOLED_CONNECTION_STRING"
+
+DATABASE_URL_UNPOOLED="YOUR_NEON_DIRECT_CONNECTION_STRING"
 ```
 
-Replace YOUR_PASSWORD with your actual PostgreSQL password.
+### Important
 
-## Step 17: Create Prisma Database Models
+- The pooled URL hostname contains `-pooler`.
+- The direct URL hostname does not contain `-pooler`.
+- Keep database credentials private.
+- Never upload `.env` to GitHub.
+- Do not use the same connection URL for both variables.
+
+**Status: Connection Strings Obtained. Application Integration Pending.**
+
+## Step 8: Install Prisma ORM
+
+Prisma ORM will be used to communicate between the Next.js backend and Neon PostgreSQL database.
+
+Tasks:
+
+- Check the installed Node.js version.
+- Install compatible Prisma packages.
+- Configure Prisma for JavaScript and Neon PostgreSQL.
+- Install and configure the Neon database adapter if required by the selected Prisma version.
+
+**Status: Pending**
+
+## Step 9: Configure Prisma for Neon
+
+Configure Prisma using the appropriate configuration files for the installed Prisma version.
+
+Tasks:
+
+- Configure the PostgreSQL provider.
+- Configure the Prisma schema.
+- Configure pooled and direct database URLs.
+- Set up the Prisma Client.
+- Configure the Neon database adapter.
+
+**Status: Pending**
+
+## Step 10: Create Prisma Database Connection Code
+
+Create:
+
+```text
+src/
+└── lib/
+    └── prisma.js
+```
+
+Implement the Prisma Client connection code.
+
+Use the Prisma Client to connect the Next.js backend with Neon PostgreSQL.
+
+**Status: Pending**
+
+## Step 11: Test Neon Database Connection
+
+Verify that the application can successfully connect to the Neon PostgreSQL database.
+
+Tasks:
+
+- Run the required Prisma commands.
+- Check the database connection.
+- Handle connection errors.
+- Verify successful database communication.
+
+**Status: Pending**
+
+**Neon + Prisma Database Integration will be marked Completed after successful connection testing.**
+
+## Step 12: Create Prisma Database Models
 
 Create the following models:
 
@@ -395,9 +396,11 @@ Create the following models:
 13. Review
 14. Coupon
 
-## Step 18: Create Database Migration
+**Status: Pending**
 
-After writing your Prisma schema:
+## Step 13: Create Database Migration
+
+After creating the Prisma schema, run the appropriate Prisma migration command.
 
 ```bash
 pnpm exec prisma migrate dev --name init
@@ -409,25 +412,148 @@ Generate Prisma Client:
 pnpm exec prisma generate
 ```
 
-## Step 19: Create Database Connection
+_The exact commands and configuration will depend on the installed Prisma version._
 
-Create:
+**Status: Pending**
 
-`src/lib/prisma.js`
+---
 
-This file will manage the Prisma database connection.
+# 🎨 Frontend Development
+
+## Step 14: Create Folder Structure
+
+Create the following folders inside `src`:
+
+- components
+- context
+- hooks
+- lib
+- services
+- validators
+- utils
+
+Create page directories inside `app` according to the planned project structure.
+
+**Status: Pending**
+
+## Step 15: Install Frontend Packages
+
+```bash
+pnpm add lucide-react
+```
+
+**Status: Pending**
+
+## Step 16: Configure Global Styling
+
+Configure:
+
+- Primary and secondary colors
+- Typography
+- Background colors
+- Button styles
+- Input styles
+- Responsive breakpoints
+- Reusable UI styles
+
+**Status: Pending**
+
+## Step 17: Build Navbar and Footer
+
+Develop:
+
+- Logo
+- Navigation links
+- Search bar
+- Shopping cart icon
+- Wishlist icon
+- User profile menu
+- Mobile navigation
+- Footer sections
+
+**Status: Pending**
+
+## Step 18: Build Authentication Pages
+
+Develop:
+
+- Login page
+- Registration page
+- Forgot password page
+- Reset password page
+- Form validation
+
+**Status: Pending**
+
+## Step 19: Build Home Page
+
+Develop:
+
+- Hero banner
+- Shop by categories
+- Trending products
+- Best sellers
+- Special offers
+- New arrivals
+- Featured products
+- Customer testimonials
+- Newsletter subscription
+
+**Status: Pending**
+
+## Step 20: Build Shop and Product Pages
+
+Develop:
+
+- All products page
+- Product listing
+- Product details
+- Product images
+- Product search
+- Category filters
+- Price filters
+- Sorting
+- Product ratings
+
+**Status: Pending**
+
+## Step 21: Build Shopping Features
+
+Develop:
+
+- Shopping cart
+- Add to cart
+- Remove from cart
+- Update quantity
+- Wishlist
+- Move wishlist items to cart
+
+**Status: Pending**
+
+## Step 22: Build User Account Pages
+
+Develop:
+
+- User profile
+- Edit profile
+- Saved addresses
+- My orders
+- Order details
+- Order tracking
+
+**Status: Pending**
 
 ---
 
 # 🔐 Authentication Development
 
-## Step 20: Install Authentication Packages
+## Step 23: Install Authentication Packages
 
 ```bash
 pnpm add bcryptjs jsonwebtoken zod
 ```
 
-Implement:
+### Implement
 
 - User registration
 - Password hashing
@@ -439,60 +565,70 @@ Implement:
 - Admin authorization
 - Input validation
 
+**Status: Pending**
+
 ---
 
 # 🔌 API Development
 
-## Step 21: Develop REST APIs
+## Step 24: Develop REST APIs
 
-Create API Route Handlers for:
+Create API Route Handlers for the following features.
 
 ### Authentication APIs
-- POST /api/auth/register
-- POST /api/auth/login
-- POST /api/auth/logout
-- GET /api/auth/me
+
+- POST `/api/auth/register`
+- POST `/api/auth/login`
+- POST `/api/auth/logout`
+- GET `/api/auth/me`
 
 ### Product APIs
-- GET /api/products
-- POST /api/products
-- GET /api/products/[id]
-- PUT /api/products/[id]
-- DELETE /api/products/[id]
+
+- GET `/api/products`
+- POST `/api/products`
+- GET `/api/products/[id]`
+- PUT `/api/products/[id]`
+- DELETE `/api/products/[id]`
 
 ### Category APIs
-- GET /api/categories
-- POST /api/categories
-- PUT /api/categories/[id]
-- DELETE /api/categories/[id]
+
+- GET `/api/categories`
+- POST `/api/categories`
+- PUT `/api/categories/[id]`
+- DELETE `/api/categories/[id]`
 
 ### Cart APIs
-- GET /api/cart
-- POST /api/cart
-- PUT /api/cart
-- DELETE /api/cart
+
+- GET `/api/cart`
+- POST `/api/cart`
+- PUT `/api/cart`
+- DELETE `/api/cart`
 
 ### Wishlist APIs
-- GET /api/wishlist
-- POST /api/wishlist
-- DELETE /api/wishlist/[id]
+
+- GET `/api/wishlist`
+- POST `/api/wishlist`
+- DELETE `/api/wishlist/[id]`
 
 ### Order APIs
-- GET /api/orders
-- POST /api/orders
-- GET /api/orders/[id]
+
+- GET `/api/orders`
+- POST `/api/orders`
+- GET `/api/orders/[id]`
+
+**Status: Pending**
 
 ---
 
 # 💳 Payment Integration
 
-## Step 22: Install Razorpay
+## Step 25: Install Razorpay
 
 ```bash
 pnpm add razorpay
 ```
 
-Implement:
+### Implement
 
 - Create payment order
 - Payment checkout
@@ -502,11 +638,13 @@ Implement:
 
 Always verify payment signatures on the server before marking an order as paid.
 
+**Status: Pending**
+
 ---
 
 # 📊 Admin Dashboard
 
-## Step 23: Develop Admin Panel
+## Step 26: Develop Admin Panel
 
 Implement:
 
@@ -521,11 +659,13 @@ Implement:
 - Order management
 - Payment management
 
+**Status: Pending**
+
 ---
 
 # 🧪 Testing and Deployment
 
-## Step 24: Testing
+## Step 27: Testing
 
 Test the following:
 
@@ -541,7 +681,9 @@ Test the following:
 - Admin access control
 - Responsive design
 
-## Step 25: Production Build
+**Status: Pending**
+
+## Step 28: Production Build
 
 ```bash
 pnpm build
@@ -553,30 +695,34 @@ Start production server:
 pnpm start
 ```
 
-## Step 26: Deployment
+**Status: Pending**
+
+## Step 29: Deployment
 
 Deploy the application using:
 
 - Vercel – Next.js hosting
-- Supabase or Neon – PostgreSQL hosting
+- Neon – PostgreSQL database hosting
 
 Configure production environment variables before deployment.
+
+**Status: Pending**
 
 ---
 
 # 📦 Available Commands
 
-| Command | Description |
-|---|---|
-| pnpm dev | Start development server |
-| pnpm build | Create production build |
-| pnpm start | Start production server |
-| pnpm lint | Run ESLint |
-| pnpm install | Install dependencies |
-| pnpm add package | Install package |
-| pnpm remove package | Remove package |
-| pnpm exec prisma studio | Open Prisma Studio |
-| pnpm exec prisma migrate dev | Run database migrations |
+| Command                        | Description              |
+| ------------------------------ | ------------------------ |
+| `pnpm dev`                     | Start development server |
+| `pnpm build`                   | Create production build  |
+| `pnpm start`                   | Start production server  |
+| `pnpm lint`                    | Run ESLint               |
+| `pnpm install`                 | Install dependencies     |
+| `pnpm add package`             | Install package          |
+| `pnpm remove package`          | Remove package           |
+| `pnpm exec prisma studio`      | Open Prisma Studio       |
+| `pnpm exec prisma migrate dev` | Run database migrations  |
 
 ---
 
@@ -585,7 +731,7 @@ Configure production environment variables before deployment.
 - Build a modern e-commerce application.
 - Develop responsive UI using Next.js and Tailwind CSS.
 - Implement REST API development.
-- Integrate PostgreSQL using Prisma ORM.
+- Integrate PostgreSQL using Neon and Prisma ORM.
 - Implement secure authentication and authorization.
 - Manage relational database operations.
 - Integrate online payment functionality.
@@ -604,7 +750,7 @@ Configure production environment variables before deployment.
 
 **Backend:** Next.js API Route Handlers
 
-**Database:** PostgreSQL
+**Database:** Neon PostgreSQL
 
 **ORM:** Prisma
 
@@ -616,4 +762,4 @@ Configure production environment variables before deployment.
 
 ---
 
-⭐ Built with Next.js, JavaScript, PostgreSQL and Prisma ORM.
+⭐ Built with Next.js, JavaScript, Neon PostgreSQL and Prisma ORM.
