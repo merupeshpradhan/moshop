@@ -11,14 +11,16 @@ The application will also provide an admin dashboard to manage products, categor
 ## 🚀 Technology Stack
 
 ### Frontend
-- Next.js (App Router)
+
+- Next.js 16 (App Router)
 - React.js
 - JavaScript (ES6+)
 - JSX (`.jsx` for React components and pages)
 - Tailwind CSS
-- Lucide React
+- Lucide React (planned)
 
 ### Backend
+
 - Next.js API Route Handlers
 - Node.js
 - JavaScript (`.js` for backend logic)
@@ -27,50 +29,53 @@ The application will also provide an admin dashboard to manage products, categor
 - Zod Validation
 
 ### Database
+
 - PostgreSQL (Neon Cloud Database)
-- Prisma ORM
+- Prisma ORM 7
 
 ### Payment Integration
+
 - Razorpay
 
 ### Package Manager
+
 - pnpm
 
 ---
 
 ## 📌 Project Development Status
 
-| No. | Development Phase | Status |
-|---|---|---|
-| 1 | Next.js Project Setup | ✅ Completed |
-| 2 | Neon Project Creation | ✅ Completed |
-| 3 | Neon Connection Strings Obtained | ✅ Completed |
-| 4 | Prisma ORM Installation | ✅ Completed |
-| 5 | Prisma Initialization | ✅ Completed |
-| 6 | Neon Environment Variables Configuration | ⏳ Pending |
-| 7 | Prisma Configuration for Neon | ⏳ Pending |
-| 8 | Prisma Database Connection Code | ⏳ Pending |
-| 9 | Database Connection Testing | ⏳ Pending |
-| 10 | Folder Structure Setup | ⏳ Pending |
-| 11 | Global Styling Setup | ⏳ Pending |
-| 12 | Navbar and Footer | ⏳ Pending |
-| 13 | Login and Register UI | ⏳ Pending |
-| 14 | Home Page UI | ⏳ Pending |
-| 15 | Shop and Products UI | ⏳ Pending |
-| 16 | Categories UI | ⏳ Pending |
-| 17 | Product Details UI | ⏳ Pending |
-| 18 | Cart Functionality | ⏳ Pending |
-| 19 | Wishlist Functionality | ⏳ Pending |
-| 20 | User Profile and Orders | ⏳ Pending |
-| 21 | Database Models and Relations | ⏳ Pending |
-| 22 | Authentication APIs | ⏳ Pending |
-| 23 | Product and Category APIs | ⏳ Pending |
-| 24 | Cart and Wishlist APIs | ⏳ Pending |
-| 25 | Order Management APIs | ⏳ Pending |
-| 26 | Razorpay Integration | ⏳ Pending |
-| 27 | Admin Dashboard | ⏳ Pending |
-| 28 | Testing and Validation | ⏳ Pending |
-| 29 | Deployment | ⏳ Pending |
+| No. | Development Phase                        | Status                |
+| --- | ---------------------------------------- | --------------------- |
+| 1   | Next.js Project Setup                    | ✅ Completed          |
+| 2   | Neon Project Creation                    | ✅ Completed          |
+| 3   | Neon Connection Strings Obtained         | ✅ Completed          |
+| 4   | Prisma ORM Installation                  | ✅ Completed          |
+| 5   | Prisma Initialization                    | ✅ Completed          |
+| 6   | Neon Environment Variables Configuration | ⏳ Pending            |
+| 7   | Prisma Configuration for Neon            | ⏳ Pending            |
+| 8   | Prisma Database Connection Code          | ⏳ Pending            |
+| 9   | Database Connection Testing              | ⏳ Pending            |
+| 10  | Folder Structure Setup                   | 🟡 In Progress        |
+| 11  | Global Styling Setup                     | ✅ Completed          |
+| 12  | Navbar and Footer                        | ✅ Basic UI Completed |
+| 13  | Login and Register UI                    | ⏳ Pending            |
+| 14  | Home Page UI                             | ✅ Basic UI Completed |
+| 15  | Shop and Products UI                     | 🟡 In Progress        |
+| 16  | Categories UI                            | ⏳ Pending            |
+| 17  | Product Details UI                       | ⏳ Pending            |
+| 18  | Cart Functionality                       | ⏳ Pending            |
+| 19  | Wishlist Functionality                   | ⏳ Pending            |
+| 20  | User Profile and Orders                  | ⏳ Pending            |
+| 21  | Database Models and Relations            | ⏳ Pending            |
+| 22  | Authentication APIs                      | ⏳ Pending            |
+| 23  | Product and Category APIs                | ⏳ Pending            |
+| 24  | Cart and Wishlist APIs                   | ⏳ Pending            |
+| 25  | Order Management APIs                    | ⏳ Pending            |
+| 26  | Razorpay Integration                     | ⏳ Pending            |
+| 27  | Admin Dashboard                          | ⏳ Pending            |
+| 28  | Testing and Validation                   | ⏳ Pending            |
+| 29  | Deployment                               | ⏳ Pending            |
 
 ### Current Progress
 
@@ -82,16 +87,25 @@ The application will also provide an admin dashboard to manage products, categor
 - pnpm v11.17.0 installed.
 - Prisma ORM v7.10.1 installed.
 - Prisma Client v7.10.1 installed.
-- Prisma Neon adapter v7.10.1 installed.
+- Prisma Neon adapter installed.
 - Neon serverless driver installed.
 - dotenv installed.
 - Prisma initialized successfully.
 - `prisma/schema.prisma` created.
 - `prisma7.config.ts` created.
 - `.env` created by Prisma initialization.
-- Neon environment variable configuration and actual database connection are still pending.
+- Root layout configured.
+- Navbar and Footer components created.
+- Container component created.
+- Store layout created.
+- Home page basic UI created.
+- Shop page created with eight sample products.
+- Shop sidebar UI created with category, price, brand and rating sections.
+- Eight product images downloaded and added to `public/images/products/`.
+- Next.js Image component integrated into the Shop page.
+- Global CSS updated to use a light theme and white background.
 
-**Important:** Prisma installation and initialization do not mean the database is connected. We will mark database integration as completed only after configuring Neon, writing the connection code and successfully testing the connection.
+**Important:** Prisma installation and initialization do not mean the database is connected. Database integration will be marked completed only after configuring Neon, writing the connection code and successfully testing the connection.
 
 ---
 
@@ -101,11 +115,18 @@ The following is the planned folder structure. We will create files and folders 
 
 ```text
 moshop/
-│
 ├── public/
 │   ├── images/
 │   │   ├── banners/
 │   │   ├── products/
+│   │   │   ├── glow-serum.jpg
+│   │   │   ├── smartphone.jpg
+│   │   │   ├── headphones.jpg
+│   │   │   ├── sneakers.jpg
+│   │   │   ├── backpack.jpg
+│   │   │   ├── watch.jpg
+│   │   │   ├── running-shoes.jpg
+│   │   │   └── earrings.jpg
 │   │   ├── categories/
 │   │   └── testimonials/
 │   ├── icons/
@@ -117,42 +138,26 @@ moshop/
 │   └── migrations/
 │
 ├── src/
-│   │
 │   ├── app/
 │   │   ├── (auth)/
-│   │   │   ├── login/
-│   │   │   │   └── page.jsx
-│   │   │   ├── register/
-│   │   │   │   └── page.jsx
-│   │   │   ├── forgot-password/
-│   │   │   │   └── page.jsx
-│   │   │   └── reset-password/
-│   │   │       └── page.jsx
+│   │   │   ├── login/page.jsx
+│   │   │   ├── register/page.jsx
+│   │   │   ├── forgot-password/page.jsx
+│   │   │   └── reset-password/page.jsx
 │   │   │
 │   │   ├── (store)/
 │   │   │   ├── layout.jsx
 │   │   │   ├── page.jsx
-│   │   │   ├── shop/
-│   │   │   │   └── page.jsx
-│   │   │   ├── products/
-│   │   │   │   └── [slug]/
-│   │   │   │       └── page.jsx
-│   │   │   ├── categories/
-│   │   │   │   ├── page.jsx
-│   │   │   │   └── [slug]/
-│   │   │   │       └── page.jsx
-│   │   │   ├── cart/
-│   │   │   │   └── page.jsx
-│   │   │   ├── checkout/
-│   │   │   │   └── page.jsx
-│   │   │   ├── wishlist/
-│   │   │   │   └── page.jsx
-│   │   │   ├── profile/
-│   │   │   │   └── page.jsx
-│   │   │   ├── orders/
-│   │   │   │   └── page.jsx
-│   │   │   └── addresses/
-│   │   │       └── page.jsx
+│   │   │   ├── shop/page.jsx
+│   │   │   ├── products/[slug]/page.jsx
+│   │   │   ├── categories/page.jsx
+│   │   │   ├── categories/[slug]/page.jsx
+│   │   │   ├── cart/page.jsx
+│   │   │   ├── checkout/page.jsx
+│   │   │   ├── wishlist/page.jsx
+│   │   │   ├── profile/page.jsx
+│   │   │   ├── orders/page.jsx
+│   │   │   └── addresses/page.jsx
 │   │   │
 │   │   ├── admin/
 │   │   │   ├── layout.jsx
@@ -174,8 +179,7 @@ moshop/
 │   │   │   ├── reviews/
 │   │   │   └── payments/
 │   │   │
-│   │   ├── layout.jsx
-│   │   ├── page.jsx
+│   │   ├── layout.js
 │   │   ├── globals.css
 │   │   └── not-found.jsx
 │   │
@@ -241,23 +245,21 @@ moshop/
 
 ### File Extension Convention
 
-We will consistently use the following naming convention throughout MoShop:
-
-| File Type | Extension | Example |
-|---|---|---|
-| Frontend React pages | `.jsx` | `page.jsx` |
-| React layouts | `.jsx` | `layout.jsx` |
-| React components | `.jsx` | `Header.jsx` |
-| Context providers | `.jsx` | `AuthContext.jsx` |
-| Custom hooks | `.js` | `useCart.js` |
-| API Route Handlers | `.js` | `route.js` |
-| Backend services | `.js` | `productService.js` |
-| Database utilities | `.js` | `prisma.js` |
-| Validators | `.js` | `authValidator.js` |
-| Utility functions | `.js` | `formatPrice.js` |
-| CSS files | `.css` | `globals.css` |
-| Prisma schema | `.prisma` | `schema.prisma` |
-| Prisma configuration | `.ts` | `prisma7.config.ts` |
+| File Type            | Extension | Example             |
+| -------------------- | --------- | ------------------- |
+| Frontend React pages | `.jsx`    | `page.jsx`          |
+| React layouts        | `.jsx`    | `layout.jsx`        |
+| React components     | `.jsx`    | `Header.jsx`        |
+| Context providers    | `.jsx`    | `AuthContext.jsx`   |
+| Custom hooks         | `.js`     | `useCart.js`        |
+| API Route Handlers   | `.js`     | `route.js`          |
+| Backend services     | `.js`     | `productService.js` |
+| Database utilities   | `.js`     | `prisma.js`         |
+| Validators           | `.js`     | `authValidator.js`  |
+| Utility functions    | `.js`     | `formatPrice.js`    |
+| CSS files            | `.css`    | `globals.css`       |
+| Prisma schema        | `.prisma` | `schema.prisma`     |
+| Prisma configuration | `.ts`     | `prisma7.config.ts` |
 
 **Note:** Next.js supports both `.js` and `.jsx` for React pages and components. We are choosing `.jsx` for frontend React files to keep our project convention clear. Backend files will use `.js`.
 
@@ -278,7 +280,7 @@ pnpm create next-app@latest moshop --js --tailwind --eslint --app --src-dir --im
 - ESLint: Yes
 - App Router: Yes
 - src Directory: Yes
-- Import Alias: @/*
+- Import Alias: @/\*
 
 **Status: Completed**
 
@@ -300,11 +302,11 @@ pnpm install
 pnpm dev
 ```
 
-Open the browser:
+Open:
 
 http://localhost:3000
 
-**Status: Initial Next.js project created successfully.**
+**Status: Completed**
 
 ---
 
@@ -322,15 +324,15 @@ Create an account and sign in.
 
 ### Project Configuration
 
-| Setting | Value |
-|---|---|
-| Project Name | MoShop |
-| Region | AWS Asia Pacific 1 (Singapore) |
-| Database | PostgreSQL |
-| Branch | production |
-| Database Name | neondb |
-| Role | neondb_owner |
-| Plan | Free |
+| Setting       | Value                          |
+| ------------- | ------------------------------ |
+| Project Name  | MoShop                         |
+| Region        | AWS Asia Pacific 1 (Singapore) |
+| Database      | PostgreSQL                     |
+| Branch        | production                     |
+| Database Name | neondb                         |
+| Role          | neondb_owner                   |
+| Plan          | Free                           |
 
 **Status: Neon Project Created Successfully.**
 
@@ -380,33 +382,21 @@ Installed versions:
 
 ## Step 9: Install Prisma ORM
 
-Install Prisma 7:
-
 ```bash
 pnpm add -D prisma@7
-```
-
-Install Prisma Client and Neon adapter:
-
-```bash
 pnpm add @prisma/client@7 @prisma/adapter-neon @neondatabase/serverless
-```
-
-Install dotenv:
-
-```bash
 pnpm add dotenv
 ```
 
 ### Installed Packages
 
-| Package | Version |
-|---|---|
-| prisma | 7.10.1 |
-| @prisma/client | 7.10.1 |
-| @prisma/adapter-neon | 7.10.1 |
-| @neondatabase/serverless | 1.2.2 |
-| dotenv | 18.0.10 |
+| Package                  | Version |
+| ------------------------ | ------- |
+| prisma                   | 7.10.1  |
+| @prisma/client           | 7.10.1  |
+| @prisma/adapter-neon     | 7.10.1  |
+| @neondatabase/serverless | 1.2.2   |
+| dotenv                   | 18.0.10 |
 
 **Status: Completed**
 
@@ -425,8 +415,6 @@ prisma/
 prisma7.config.ts
 .env
 ```
-
-Prisma initialization was successful.
 
 **Status: Completed**
 
@@ -455,7 +443,7 @@ DATABASE_URL_UNPOOLED="YOUR_NEON_DIRECT_CONNECTION_STRING"
 
 Whenever we add a new environment variable to `.env`, we will also add its placeholder to `.env.example`.
 
-**Status: Pending**
+**Status: Pending Verification**
 
 ## Step 12: Configure Prisma for Neon
 
@@ -481,9 +469,7 @@ src/
     └── prisma.js
 ```
 
-Implement the Prisma Client connection code.
-
-Use the Prisma Client to connect the Next.js backend with Neon PostgreSQL.
+Implement the Prisma Client connection code and connect the Next.js backend with Neon PostgreSQL.
 
 **Status: Pending**
 
@@ -529,11 +515,6 @@ After creating the Prisma schema, run the appropriate Prisma migration command.
 
 ```bash
 pnpm exec prisma migrate dev --name init
-```
-
-Generate Prisma Client:
-
-```bash
 pnpm exec prisma generate
 ```
 
@@ -547,7 +528,7 @@ The exact commands and configuration will depend on the installed Prisma version
 
 ## Step 17: Create Frontend and Backend Folder Structure
 
-Create the following folders inside `src`:
+Create the required folders inside `src`:
 
 - components
 - context
@@ -559,27 +540,7 @@ Create the following folders inside `src`:
 
 Create page directories inside `app` according to the planned project structure.
 
-### Frontend Naming Convention
-
-Use `.jsx` for:
-
-- Pages
-- Layouts
-- Components
-- Context providers
-
-### Backend Naming Convention
-
-Use `.js` for:
-
-- API Route Handlers
-- Services
-- Database utilities
-- Authentication logic
-- Validators
-- Utility functions
-
-**Status: Pending**
+**Status: In Progress**
 
 ## Step 18: Install Frontend Packages
 
@@ -601,7 +562,9 @@ Configure:
 - Responsive breakpoints
 - Reusable UI styles
 
-**Status: Pending**
+Global CSS has been updated to use a light theme with a white background and dark text. Dark-mode override has been removed.
+
+**Status: Basic Styling Completed; Further Design Styling Pending**
 
 ## Step 20: Build Navbar and Footer
 
@@ -616,7 +579,9 @@ Develop:
 - Mobile navigation
 - Footer sections
 
-**Status: Pending**
+Basic Navbar and Footer components have been created and displayed on the website.
+
+**Status: Basic UI Completed; Figma Design Improvements Pending**
 
 ## Step 21: Build Authentication Pages
 
@@ -644,7 +609,9 @@ Develop:
 - Customer testimonials
 - Newsletter subscription
 
-**Status: Pending**
+A basic MoShop home page has been created. The complete Figma homepage design is still pending.
+
+**Status: Basic UI Completed; Remaining Sections Pending**
 
 ## Step 23: Build Shop and Product Pages
 
@@ -660,7 +627,43 @@ Develop:
 - Sorting
 - Product ratings
 
-**Status: Pending**
+### Completed Shop UI
+
+- All Products heading
+- Eight sample products
+- Product brand, category and price
+- Product ratings and review counts
+- Discount labels
+- Category sidebar
+- Price range slider UI
+- Brand filter UI
+- Rating filter UI
+- Search input UI
+- Sorting dropdown UI
+- Add to Cart buttons (UI only)
+- Wishlist buttons (UI only)
+- Eight local product images using Next.js Image component
+
+Product images are stored in:
+
+```text
+public/images/products/
+```
+
+Current product image filenames:
+
+```text
+glow-serum.jpg
+smartphone.jpg
+headphones.jpg
+sneakers.jpg
+backpack.jpg
+watch.jpg
+running-shoes.jpg
+earrings.jpg
+```
+
+**Status: Shop UI and Product Images Completed; Functional Filters and Product Details Pending**
 
 ## Step 24: Build Shopping Features
 
@@ -857,18 +860,18 @@ Configure production environment variables before deployment.
 
 # 📦 Available Commands
 
-| Command | Description |
-|---|---|
-| `pnpm dev` | Start development server |
-| `pnpm build` | Create production build |
-| `pnpm start` | Start production server |
-| `pnpm lint` | Run ESLint |
-| `pnpm install` | Install dependencies |
-| `pnpm add package` | Install package |
-| `pnpm remove package` | Remove package |
-| `pnpm exec prisma studio` | Open Prisma Studio |
-| `pnpm exec prisma migrate dev` | Run database migrations |
-| `pnpm exec prisma generate` | Generate Prisma Client |
+| Command                        | Description              |
+| ------------------------------ | ------------------------ |
+| `pnpm dev`                     | Start development server |
+| `pnpm build`                   | Create production build  |
+| `pnpm start`                   | Start production server  |
+| `pnpm lint`                    | Run ESLint               |
+| `pnpm install`                 | Install dependencies     |
+| `pnpm add package`             | Install package          |
+| `pnpm remove package`          | Remove package           |
+| `pnpm exec prisma studio`      | Open Prisma Studio       |
+| `pnpm exec prisma migrate dev` | Run database migrations  |
+| `pnpm exec prisma generate`    | Generate Prisma Client   |
 
 ---
 
