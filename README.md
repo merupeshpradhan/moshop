@@ -11,7 +11,6 @@ The application will also provide an admin dashboard to manage products, categor
 ## 🚀 Technology Stack
 
 ### Frontend
-
 - Next.js 16 (App Router)
 - React.js
 - JavaScript (ES6+)
@@ -20,7 +19,6 @@ The application will also provide an admin dashboard to manage products, categor
 - Lucide React (planned)
 
 ### Backend
-
 - Next.js API Route Handlers
 - Node.js
 - JavaScript (`.js` for backend logic)
@@ -29,62 +27,67 @@ The application will also provide an admin dashboard to manage products, categor
 - Zod Validation
 
 ### Database
-
 - PostgreSQL (Neon Cloud Database)
 - Prisma ORM 7
 
 ### Payment Integration
-
 - Razorpay
 
 ### Package Manager
-
 - pnpm
 
 ---
 
 ## 📌 Project Development Status
 
-| No. | Development Phase                        | Status                |
-| --- | ---------------------------------------- | --------------------- |
-| 1   | Next.js Project Setup                    | ✅ Completed          |
-| 2   | Neon Project Creation                    | ✅ Completed          |
-| 3   | Neon Connection Strings Obtained         | ✅ Completed          |
-| 4   | Prisma ORM Installation                  | ✅ Completed          |
-| 5   | Prisma Initialization                    | ✅ Completed          |
-| 6   | Neon Environment Variables Configuration | ⏳ Pending            |
-| 7   | Prisma Configuration for Neon            | ⏳ Pending            |
-| 8   | Prisma Database Connection Code          | ⏳ Pending            |
-| 9   | Database Connection Testing              | ⏳ Pending            |
-| 10  | Folder Structure Setup                   | 🟡 In Progress        |
-| 11  | Global Styling Setup                     | ✅ Completed          |
-| 12  | Navbar and Footer                        | ✅ Basic UI Completed |
-| 13  | Login and Register UI                    | ⏳ Pending            |
-| 14  | Home Page UI                             | ✅ Basic UI Completed |
-| 15  | Shop and Products UI                     | 🟡 In Progress        |
-| 16  | Categories UI                            | ⏳ Pending            |
-| 17  | Product Details UI                       | ⏳ Pending            |
-| 18  | Cart Functionality                       | ⏳ Pending            |
-| 19  | Wishlist Functionality                   | ⏳ Pending            |
-| 20  | User Profile and Orders                  | ⏳ Pending            |
-| 21  | Database Models and Relations            | ⏳ Pending            |
-| 22  | Authentication APIs                      | ⏳ Pending            |
-| 23  | Product and Category APIs                | ⏳ Pending            |
-| 24  | Cart and Wishlist APIs                   | ⏳ Pending            |
-| 25  | Order Management APIs                    | ⏳ Pending            |
-| 26  | Razorpay Integration                     | ⏳ Pending            |
-| 27  | Admin Dashboard                          | ⏳ Pending            |
-| 28  | Testing and Validation                   | ⏳ Pending            |
-| 29  | Deployment                               | ⏳ Pending            |
+| No. | Development Phase | Status |
+|---|---|---|
+| 1 | Next.js Project Setup | ✅ Completed |
+| 2 | Neon Project Creation | ✅ Completed |
+| 3 | Neon Connection Strings Obtained | ✅ Completed |
+| 4 | Prisma ORM Installation | ✅ Completed |
+| 5 | Prisma Initialization | ✅ Completed |
+| 6 | Neon Environment Variables Configuration | ✅ Completed |
+| 7 | Prisma Configuration for Neon | ✅ Completed |
+| 8 | Prisma Database Connection Code | ✅ Completed |
+| 9 | Database Connection Testing | ✅ Completed |
+| 10 | Folder Structure Setup | 🟡 In Progress |
+| 11 | Global Styling Setup | ✅ Basic Styling Completed |
+| 12 | Navbar and Footer | ✅ Basic UI Completed |
+| 13 | Login and Register UI | ⏳ Pending |
+| 14 | Home Page UI | ✅ Basic UI Completed |
+| 15 | Shop and Products UI | 🟡 In Progress |
+| 16 | Categories UI | ⏳ Pending |
+| 17 | Product Details UI | ⏳ Pending |
+| 18 | Cart Functionality | ⏳ Pending |
+| 19 | Wishlist Functionality | ⏳ Pending |
+| 20 | User Profile and Orders | ⏳ Pending |
+| 21 | Database Models and Relations | ⏳ Pending |
+| 22 | Authentication APIs | ⏳ Pending |
+| 23 | Product and Category APIs | ⏳ Pending |
+| 24 | Cart and Wishlist APIs | ⏳ Pending |
+| 25 | Order Management APIs | ⏳ Pending |
+| 26 | Razorpay Integration | ⏳ Pending |
+| 27 | Admin Dashboard | ⏳ Pending |
+| 28 | Testing and Validation | ⏳ Pending |
+| 29 | Deployment | ⏳ Pending |
 
 ### Current Progress
 
+#### Project Setup
 - Next.js project created successfully.
-- Neon account and MoShop project created successfully.
-- Neon PostgreSQL database created successfully.
-- Pooled and direct Neon connection strings obtained.
 - Node.js v24.13.0 installed.
 - pnpm v11.17.0 installed.
+- Root layout configured.
+- Store layout configured.
+- Global CSS updated to use a light theme and white background.
+
+#### Database Setup
+- Neon account and MoShop project created successfully.
+- Neon PostgreSQL database created successfully.
+- Neon region configured as AWS Asia Pacific 1 (Singapore).
+- Production branch and `neondb` database created.
+- Pooled and direct Neon connection strings obtained.
 - Prisma ORM v7.10.1 installed.
 - Prisma Client v7.10.1 installed.
 - Prisma Neon adapter installed.
@@ -93,19 +96,23 @@ The application will also provide an admin dashboard to manage products, categor
 - Prisma initialized successfully.
 - `prisma/schema.prisma` created.
 - `prisma7.config.ts` created.
-- `.env` created by Prisma initialization.
-- Root layout configured.
+- `.env` and `.env.example` configured.
+- Prisma Client connection file created at `src/lib/prisma.js`.
+- Neon database connection successfully tested through Next.js.
+- Prisma raw query `SELECT 1` executed successfully.
+- Test API endpoint returned HTTP 200.
+
+#### Frontend Setup
 - Navbar and Footer components created.
 - Container component created.
-- Store layout created.
 - Home page basic UI created.
 - Shop page created with eight sample products.
 - Shop sidebar UI created with category, price, brand and rating sections.
 - Eight product images downloaded and added to `public/images/products/`.
 - Next.js Image component integrated into the Shop page.
-- Global CSS updated to use a light theme and white background.
+- Product images successfully displayed.
 
-**Important:** Prisma installation and initialization do not mean the database is connected. Database integration will be marked completed only after configuring Neon, writing the connection code and successfully testing the connection.
+**Important:** Neon and Prisma database connectivity is completed. However, database models, relationships, migrations and application data operations have not yet been implemented.
 
 ---
 
@@ -245,21 +252,21 @@ moshop/
 
 ### File Extension Convention
 
-| File Type            | Extension | Example             |
-| -------------------- | --------- | ------------------- |
-| Frontend React pages | `.jsx`    | `page.jsx`          |
-| React layouts        | `.jsx`    | `layout.jsx`        |
-| React components     | `.jsx`    | `Header.jsx`        |
-| Context providers    | `.jsx`    | `AuthContext.jsx`   |
-| Custom hooks         | `.js`     | `useCart.js`        |
-| API Route Handlers   | `.js`     | `route.js`          |
-| Backend services     | `.js`     | `productService.js` |
-| Database utilities   | `.js`     | `prisma.js`         |
-| Validators           | `.js`     | `authValidator.js`  |
-| Utility functions    | `.js`     | `formatPrice.js`    |
-| CSS files            | `.css`    | `globals.css`       |
-| Prisma schema        | `.prisma` | `schema.prisma`     |
-| Prisma configuration | `.ts`     | `prisma7.config.ts` |
+| File Type | Extension | Example |
+|---|---|---|
+| Frontend React pages | `.jsx` | `page.jsx` |
+| React layouts | `.jsx` | `layout.jsx` |
+| React components | `.jsx` | `Header.jsx` |
+| Context providers | `.jsx` | `AuthContext.jsx` |
+| Custom hooks | `.js` | `useCart.js` |
+| API Route Handlers | `.js` | `route.js` |
+| Backend services | `.js` | `productService.js` |
+| Database utilities | `.js` | `prisma.js` |
+| Validators | `.js` | `authValidator.js` |
+| Utility functions | `.js` | `formatPrice.js` |
+| CSS files | `.css` | `globals.css` |
+| Prisma schema | `.prisma` | `schema.prisma` |
+| Prisma configuration | `.ts` | `prisma7.config.ts` |
 
 **Note:** Next.js supports both `.js` and `.jsx` for React pages and components. We are choosing `.jsx` for frontend React files to keep our project convention clear. Backend files will use `.js`.
 
@@ -274,13 +281,12 @@ pnpm create next-app@latest moshop --js --tailwind --eslint --app --src-dir --im
 ```
 
 ### Selected Configurations
-
 - JavaScript: Yes
 - Tailwind CSS: Yes
 - ESLint: Yes
 - App Router: Yes
 - src Directory: Yes
-- Import Alias: @/\*
+- Import Alias: @/*
 
 **Status: Completed**
 
@@ -290,11 +296,15 @@ pnpm create next-app@latest moshop --js --tailwind --eslint --app --src-dir --im
 cd moshop
 ```
 
+**Status: Completed**
+
 ## Step 3: Install Dependencies
 
 ```bash
 pnpm install
 ```
+
+**Status: Completed**
 
 ## Step 4: Start Development Server
 
@@ -320,21 +330,23 @@ https://neon.com/
 
 Create an account and sign in.
 
+**Status: Completed**
+
 ## Step 6: Create Neon Project
 
 ### Project Configuration
 
-| Setting       | Value                          |
-| ------------- | ------------------------------ |
-| Project Name  | MoShop                         |
-| Region        | AWS Asia Pacific 1 (Singapore) |
-| Database      | PostgreSQL                     |
-| Branch        | production                     |
-| Database Name | neondb                         |
-| Role          | neondb_owner                   |
-| Plan          | Free                           |
+| Setting | Value |
+|---|---|
+| Project Name | MoShop |
+| Region | AWS Asia Pacific 1 (Singapore) |
+| Database | PostgreSQL |
+| Branch | production |
+| Database Name | neondb |
+| Role | neondb_owner |
+| Plan | Free |
 
-**Status: Neon Project Created Successfully.**
+**Status: Completed**
 
 ## Step 7: Get Neon Connection Strings
 
@@ -353,14 +365,13 @@ DATABASE_URL_UNPOOLED="YOUR_NEON_DIRECT_CONNECTION_STRING"
 ```
 
 ### Important
-
 - The pooled URL hostname contains `-pooler`.
 - The direct URL hostname does not contain `-pooler`.
 - Keep database credentials private.
 - Never upload `.env` to GitHub.
 - Do not use the same connection URL for both variables.
 
-**Status: Connection Strings Obtained. Application Integration Pending.**
+**Status: Connection Strings Obtained**
 
 ---
 
@@ -390,13 +401,13 @@ pnpm add dotenv
 
 ### Installed Packages
 
-| Package                  | Version |
-| ------------------------ | ------- |
-| prisma                   | 7.10.1  |
-| @prisma/client           | 7.10.1  |
-| @prisma/adapter-neon     | 7.10.1  |
-| @neondatabase/serverless | 1.2.2   |
-| dotenv                   | 18.0.10 |
+| Package | Version |
+|---|---|
+| prisma | 7.10.1 |
+| @prisma/client | 7.10.1 |
+| @prisma/adapter-neon | 7.10.1 |
+| @neondatabase/serverless | 1.2.2 |
+| dotenv | 18.0.10 |
 
 **Status: Completed**
 
@@ -435,33 +446,33 @@ DATABASE_URL_UNPOOLED="YOUR_NEON_DIRECT_CONNECTION_STRING"
 ```
 
 ### Important
-
 - `.env` contains actual private values.
 - `.env.example` contains placeholders.
 - `.env` must never be uploaded to GitHub.
 - `.env.example` can be uploaded to GitHub.
+- Whenever we add a new environment variable to `.env`, we will also add its placeholder to `.env.example`.
 
-Whenever we add a new environment variable to `.env`, we will also add its placeholder to `.env.example`.
-
-**Status: Pending Verification**
+**Status: Completed — Application Connection Verified**
 
 ## Step 12: Configure Prisma for Neon
 
 Configure Prisma using the generated `prisma7.config.ts` and `prisma/schema.prisma`.
 
-Tasks:
+Completed tasks:
 
-- Configure the PostgreSQL provider.
-- Configure the Prisma schema.
-- Configure pooled and direct database URLs.
-- Set up Prisma Client.
-- Configure the Neon database adapter.
+- PostgreSQL provider configured.
+- Prisma schema location configured.
+- Prisma configuration file created.
+- Prisma Client generator configured.
+- Neon database adapter configured for the application connection.
 
-**Status: Pending**
+**Status: Completed for Current Database Connection Setup**
+
+**Note:** The Prisma CLI configuration currently uses `DATABASE_URL`. Direct-connection configuration for migrations should be checked before running migrations.
 
 ## Step 13: Create Prisma Database Connection Code
 
-Create:
+Created:
 
 ```text
 src/
@@ -469,24 +480,43 @@ src/
     └── prisma.js
 ```
 
-Implement the Prisma Client connection code and connect the Next.js backend with Neon PostgreSQL.
+Responsibilities:
 
-**Status: Pending**
+- Initialize Prisma Client.
+- Configure the Neon adapter.
+- Connect the Next.js backend with Neon PostgreSQL.
+- Reuse the Prisma Client instance during development.
+
+**Status: Completed**
 
 ## Step 14: Test Neon Database Connection
 
-Verify that the application can successfully connect to the Neon PostgreSQL database.
+Database connectivity was tested through a temporary Next.js API Route Handler.
 
-Tasks:
+### Tests Performed
 
-- Run the required Prisma commands.
-- Check the database connection.
-- Handle connection errors.
-- Verify successful database communication.
+| Test | Result |
+|---|---|
+| Prisma schema validation | ✅ Passed |
+| Prisma Client generation | ✅ Passed |
+| Prisma CLI connection to Neon | ✅ Reached database successfully |
+| Prisma Client connection from Next.js | ✅ Passed |
+| Raw SQL query `SELECT 1` | ✅ Passed |
+| API endpoint response | ✅ HTTP 200 |
 
-**Status: Pending**
+### Successful Test Output
 
-**Neon + Prisma Database Integration will be marked Completed after successful connection testing.**
+```text
+Database connected successfully!
+Database query successfully: [ { '?column?': 1 } ]
+GET /api/test-db 200
+```
+
+The database was initially empty, so Prisma introspection returned P4001. This was expected because no database tables had been created yet. The successful connection and `SELECT 1` query confirmed database communication.
+
+**Status: Completed**
+
+**Neon + Prisma application database connection is successfully verified.**
 
 ## Step 15: Create Prisma Database Models
 
@@ -511,14 +541,16 @@ Create the following models:
 
 ## Step 16: Create Database Migration
 
-After creating the Prisma schema, run the appropriate Prisma migration command.
+After creating and reviewing the Prisma schema, run the appropriate Prisma migration command.
+
+Planned commands:
 
 ```bash
 pnpm exec prisma migrate dev --name init
 pnpm exec prisma generate
 ```
 
-The exact commands and configuration will depend on the installed Prisma version.
+The exact configuration and connection URL must be verified for the installed Prisma 7 setup before running migrations.
 
 **Status: Pending**
 
@@ -860,18 +892,18 @@ Configure production environment variables before deployment.
 
 # 📦 Available Commands
 
-| Command                        | Description              |
-| ------------------------------ | ------------------------ |
-| `pnpm dev`                     | Start development server |
-| `pnpm build`                   | Create production build  |
-| `pnpm start`                   | Start production server  |
-| `pnpm lint`                    | Run ESLint               |
-| `pnpm install`                 | Install dependencies     |
-| `pnpm add package`             | Install package          |
-| `pnpm remove package`          | Remove package           |
-| `pnpm exec prisma studio`      | Open Prisma Studio       |
-| `pnpm exec prisma migrate dev` | Run database migrations  |
-| `pnpm exec prisma generate`    | Generate Prisma Client   |
+| Command | Description |
+|---|---|
+| `pnpm dev` | Start development server |
+| `pnpm build` | Create production build |
+| `pnpm start` | Start production server |
+| `pnpm lint` | Run ESLint |
+| `pnpm install` | Install dependencies |
+| `pnpm add package` | Install package |
+| `pnpm remove package` | Remove package |
+| `pnpm exec prisma studio` | Open Prisma Studio |
+| `pnpm exec prisma migrate dev` | Run database migrations |
+| `pnpm exec prisma generate` | Generate Prisma Client |
 
 ---
 

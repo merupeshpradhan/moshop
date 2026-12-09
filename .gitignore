@@ -50,3 +50,6 @@ next-env.d.ts
 
 # Next.js generated files
 .next/
+
+# Generated Prisma Client
+/generated/
