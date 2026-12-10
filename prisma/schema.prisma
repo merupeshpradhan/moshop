@@ -26,3 +26,19 @@ model User {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 }
+
+model Product {
+  id            String   @id @default(cuid())
+  name          String
+  description   String
+  price         Decimal
+  originalPrice Decimal?
+  stock         Int
+  image         String
+  categoryId    String
+  brandId       String
+  slug          String   @unique
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
