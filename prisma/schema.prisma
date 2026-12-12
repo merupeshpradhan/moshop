@@ -23,12 +23,13 @@ model User {
   email         String   @unique
   role          UserRole @default(CUSTOMER)
   emailVerified Boolean  @default(false)
+  cart          Cart?
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 }
 
 model Product {
-  id            String   @id @default(cuid())
+  id            String     @id @default(cuid())
   name          String
   description   String
   price         Decimal
@@ -37,12 +38,13 @@ model Product {
   image         String
   categoryId    String
   brandId       String
-  slug          String   @unique
-  isActive      Boolean  @default(true)
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-  category      Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
-  brand         Brand    @relation(fields: [brandId], references: [id], onDelete: Restrict)
+  slug          String     @unique
+  isActive      Boolean    @default(true)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  category      Category   @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  brand         Brand      @relation(fields: [brandId], references: [id], onDelete: Restrict)
+  cartItems     CartItem[]
 }
 
 model Category {
@@ -65,4 +67,26 @@ model Brand {
   id       String    @id @default(cuid())
   name     String    @unique
   products Product[]
+}
+
+model Cart {
+  id        String     @id @default(cuid())
+  userId    String     @unique
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cartItems CartItem[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model CartItem {
+  id        String  @id @default(cuid())
+  cartId    String
+  productId String
+  quantity  Int     @default(1)
+  price     Decimal
+
+  cart    Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@unique([cartId, productId])
 }
