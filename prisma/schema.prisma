@@ -17,34 +17,48 @@ enum UserRole {
   ADMIN
 }
 
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}
+
 model User {
-  id            String   @id @default(cuid())
+  id            String  @id @default(cuid())
   name          String
-  email         String   @unique
-  role          UserRole @default(CUSTOMER)
-  emailVerified Boolean  @default(false)
-  cart          Cart?
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  email         String  @unique
+  emailVerified Boolean @default(false)
+
+  role   UserRole @default(CUSTOMER)
+  cart   Cart?
+  orders Order[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Product {
-  id            String     @id @default(cuid())
+  id            String      @id @default(cuid())
   name          String
   description   String
-  price         Decimal
-  originalPrice Decimal?
+  price         Decimal     @db.Decimal(12, 2)
+  originalPrice Decimal?    @db.Decimal(12, 2)
   stock         Int
   image         String
   categoryId    String
   brandId       String
-  slug          String     @unique
-  isActive      Boolean    @default(true)
-  createdAt     DateTime   @default(now())
-  updatedAt     DateTime   @updatedAt
-  category      Category   @relation(fields: [categoryId], references: [id], onDelete: Restrict)
-  brand         Brand      @relation(fields: [brandId], references: [id], onDelete: Restrict)
+  slug          String      @unique
+  isActive      Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  category      Category    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  brand         Brand       @relation(fields: [brandId], references: [id], onDelete: Restrict)
   cartItems     CartItem[]
+  orderItems    OrderItem[]
 }
 
 model Category {
@@ -83,10 +97,48 @@ model CartItem {
   cartId    String
   productId String
   quantity  Int     @default(1)
-  price     Decimal
+  price     Decimal @db.Decimal(12, 2)
 
   cart    Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
   product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
 
   @@unique([cartId, productId])
 }
+
+model Order {
+  id          String      @id @default(cuid())
+  userId      String
+  status      OrderStatus @default(PENDING)
+  totalAmount Decimal     @db.Decimal(12, 2)
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Restrict)
+  orderItems OrderItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([status])
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  productId String?
+
+  productName  String
+  productPrice Decimal @db.Decimal(12, 2)
+  productImage String?
+  quantity     Int     @default(1)
+
+  order   Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+
