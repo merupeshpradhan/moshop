@@ -33,6 +33,17 @@ enum AddressType {
   OTHER
 }
 
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  REFUNDED
+}
+
+enum PaymentGateway {
+  RAZORPAY
+}
+
 model User {
   id            String  @id @default(cuid())
   name          String
@@ -143,6 +154,7 @@ model Order {
 
   user       User        @relation(fields: [userId], references: [id], onDelete: Restrict)
   orderItems OrderItem[]
+  payments   Payment[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -224,4 +236,26 @@ model WishlistItem {
 
   @@unique([wishlistId, productId])
   @@index([productId])
+}
+
+model Payment {
+  id       String         @id @default(cuid())
+  amount   Decimal        @db.Decimal(12, 2)
+  currency String         @default("INR")
+  status   PaymentStatus  @default(PENDING)
+  gateway  PaymentGateway @default(RAZORPAY)
+
+  razorpayOrderId   String  @unique
+  razorpayPaymentId String? @unique
+  razorpaySignature String?
+  failureReason     String?
+
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  orderId String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([orderId])
+  @@index([status])
 }
