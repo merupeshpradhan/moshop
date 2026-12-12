@@ -27,69 +27,88 @@ enum OrderStatus {
   REFUNDED
 }
 
+enum AddressType {
+  HOME
+  OFFICE
+  OTHER
+}
+
 model User {
   id            String  @id @default(cuid())
   name          String
   email         String  @unique
   emailVerified Boolean @default(false)
 
-  role   UserRole @default(CUSTOMER)
-  cart   Cart?
-  orders Order[]
+  role      UserRole   @default(CUSTOMER)
+  cart      Cart?
+  orders    Order[]
+  addresses Address[]
+  wishlists Wishlist[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
 model Product {
-  id            String      @id @default(cuid())
+  id            String   @id @default(cuid())
   name          String
   description   String
-  price         Decimal     @db.Decimal(12, 2)
-  originalPrice Decimal?    @db.Decimal(12, 2)
+  price         Decimal  @db.Decimal(12, 2)
+  originalPrice Decimal? @db.Decimal(12, 2)
   stock         Int
   image         String
   categoryId    String
   brandId       String
-  slug          String      @unique
-  isActive      Boolean     @default(true)
-  createdAt     DateTime    @default(now())
-  updatedAt     DateTime    @updatedAt
-  category      Category    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
-  brand         Brand       @relation(fields: [brandId], references: [id], onDelete: Restrict)
+  slug          String   @unique
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  category      Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  brand         Brand          @relation(fields: [brandId], references: [id], onDelete: Restrict)
   cartItems     CartItem[]
   orderItems    OrderItem[]
+  wishlistItems WishlistItem[]
+
+  @@index([categoryId])
+  @@index([brandId])
+  @@index([isActive])
 }
 
 model Category {
-  id          String     @id @default(cuid())
-  name        String     @unique
-  slug        String     @unique
+  id          String  @id @default(cuid())
+  name        String  @unique
+  slug        String  @unique
   description String?
   image       String?
-  isActive    Boolean    @default(true)
+  isActive    Boolean @default(true)
   parentId    String?
-  parent      Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
-  children    Category[] @relation("CategoryHierarchy")
-  products    Product[]
-  sortOrder   Int        @default(0)
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
+  sortOrder   Int     @default(0)
+
+  parent   Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
+  children Category[] @relation("CategoryHierarchy")
+  products Product[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Brand {
-  id       String    @id @default(cuid())
-  name     String    @unique
+  id   String @id @default(cuid())
+  name String @unique
+
   products Product[]
 }
 
 model Cart {
-  id        String     @id @default(cuid())
-  userId    String     @unique
+  id     String @id @default(cuid())
+  userId String @unique
+
   user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   cartItems CartItem[]
-  createdAt DateTime   @default(now())
-  updatedAt DateTime   @updatedAt
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model CartItem {
@@ -103,6 +122,7 @@ model CartItem {
   product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
 
   @@unique([cartId, productId])
+  @@index([productId])
 }
 
 model Order {
@@ -112,14 +132,14 @@ model Order {
   totalAmount Decimal     @db.Decimal(12, 2)
 
   // Delivery address snapshot
-  shippingName        String
-  shippingPhone       String
-  shippingAddress     String
-  shippingAdressLine2 String?
-  shippingCity        String
-  shippingState       String
-  shippingPostalcode  String
-  shippingCountry     String
+  shippingName         String
+  shippingPhone        String
+  shippingAddress      String
+  shippingAddressLine2 String?
+  shippingCity         String
+  shippingState        String
+  shippingPostalCode   String
+  shippingCountry      String
 
   user       User        @relation(fields: [userId], references: [id], onDelete: Restrict)
   orderItems OrderItem[]
@@ -153,4 +173,55 @@ model OrderItem {
 
 model Address {
   id String @id @default(cuid())
+
+  userId String
+  type   AddressType @default(HOME)
+
+  recipientName String
+  phone         String
+
+  addressLine1 String
+  addressLine2 String?
+  city         String
+  state        String
+  postalCode   String
+  country      String
+
+  isDefault Boolean @default(false)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Wishlist {
+  id     String @id @default(cuid())
+  name   String
+  userId String
+
+  user  User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items WishlistItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, name])
+  @@index([userId])
+}
+
+model WishlistItem {
+  id         String @id @default(cuid())
+  wishlistId String
+  productId  String
+
+  product  Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  wishlist Wishlist @relation(fields: [wishlistId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([wishlistId, productId])
+  @@index([productId])
 }
