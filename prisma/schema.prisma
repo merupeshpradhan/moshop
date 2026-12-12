@@ -111,6 +111,16 @@ model Order {
   status      OrderStatus @default(PENDING)
   totalAmount Decimal     @db.Decimal(12, 2)
 
+  // Delivery address snapshot
+  shippingName        String
+  shippingPhone       String
+  shippingAddress     String
+  shippingAdressLine2 String?
+  shippingCity        String
+  shippingState       String
+  shippingPostalcode  String
+  shippingCountry     String
+
   user       User        @relation(fields: [userId], references: [id], onDelete: Restrict)
   orderItems OrderItem[]
 
@@ -141,4 +151,6 @@ model OrderItem {
   @@index([productId])
 }
 
-
+model Address {
+  id String @id @default(cuid())
+}
