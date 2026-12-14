@@ -18,6 +18,11 @@ enum UserRole {
   WAREHOUSE_STAFF
 }
 
+enum OtpPurpose {
+  REGISTER
+  LOGIN
+}
+
 enum OrderStatus {
   PENDING
   CONFIRMED
@@ -74,9 +79,71 @@ model User {
   reviews        Review[]
   couponUsages   CouponUsage[]
   stockMovements StockMovement[]
+  accounts       Account[]
+  sessions       Session[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model Account {
+  id                String @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+
+  refreshToken  String? @db.Text
+  accessToken   String? @db.Text
+  id_token      String? @db.Text
+  expires_at    Int?
+  token_type    String?
+  scope         String?
+  session_state String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model EmailOtp {
+  id       String @id @default(cuid())
+  email    String
+  codeHash String
+
+  purpose OtpPurpose
+
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  consumedAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  @@index([email, purpose, createdAt])
+  @@index([expiresAt])
+}
+
+model Session {
+  id               String    @id @default(cuid())
+  deviceName       String?
+  userAgent        String?
+  lastUsedAt       DateTime?
+  userId           String
+  refreshTokenHash String    @unique
+  expiresAt        DateTime
+  revokedAt        DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([expiresAt])
 }
 
 model Product {
@@ -267,7 +334,7 @@ model OrderItem {
   variantId String?
 
   productName  String
-  productPrice Decimal @db.Decimal(12, 2)
+  unitPrice    Decimal @db.Decimal(12, 2)
   productImage String?
 
   variantSku   String
