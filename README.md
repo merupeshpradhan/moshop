@@ -4,7 +4,7 @@ MoShop is a modern, responsive, full-stack e-commerce web application built usin
 
 Customers can explore products, browse categories, manage shopping carts, add products to wishlists, place orders, and make secure online payments.
 
-The application also includes an admin dashboard to manage products, categories, customers, orders, and sales.
+The application also includes an admin dashboard to manage products, categories, customers, orders, inventory, and sales.
 
 ## 🚀 Tech Stack
 
@@ -30,6 +30,7 @@ The application also includes an admin dashboard to manage products, categories,
 
 - PostgreSQL (Neon)
 - Prisma ORM 7.10.1
+- Prisma Client 7.10.1
 
 ### Payment Integration
 
@@ -73,11 +74,16 @@ The application also includes an admin dashboard to manage products, categories,
 
 ```text
 moshop/
+├── generated/
+│   └── prisma/
+├── prisma/
+│   ├── migrations/
+│   │   └── 20261216055912_init/
+│   │       └── migration.sql
+│   └── schema.prisma
 ├── public/
 │   └── images/
 │       └── products/
-├── prisma/
-│   └── schema.prisma
 ├── src/
 │   ├── app/
 │   │   ├── (shop)/
@@ -97,6 +103,7 @@ moshop/
 ├── .gitignore
 ├── package.json
 ├── pnpm-lock.yaml
+├── prisma7.config.ts
 └── README.md
 ```
 
@@ -104,44 +111,58 @@ See `PROJECT_DOCUMENTATION.md` for the detailed folder structure and project arc
 
 ## 🗄️ Database Design
 
-MoShop uses PostgreSQL with Prisma ORM.
+MoShop uses PostgreSQL (Neon) with Prisma ORM 7.10.1.
 
-The database design includes these planned models:
+### Database Setup Completed
 
-- User
-- Product
-- Category
-- Brand
-- Cart
-- CartItem
-- Wishlist
-- WishlistItem
-- Order
-- OrderItem
-- Payment
-- Address
-- Review
-- Coupon
+- Neon PostgreSQL database connected successfully.
+- Prisma ORM configured successfully.
+- Complete database schema designed and validated.
+- Initial migration created successfully.
+- Initial migration applied to Neon PostgreSQL.
+- 28 database tables created successfully.
+- Custom SQL constraints and indexes added.
+- Prisma Client generated successfully.
 
-The database schema and relationships are being developed and reviewed before the first application migration.
+### Database Models
+
+The database includes models for:
+
+- User and authentication (Account, EmailOtp, Session)
+- Product and ProductVariant
+- VariantImage
+- StockMovement
+- Category and Brand
+- Cart and CartItem
+- Wishlist and WishlistItem
+- Order and OrderItem
+- Address and Shipment
+- Payment and Refund
+- Review and ReviewImage
+- Coupon and related coupon management models
 
 ## 📊 Project Progress
 
-| Module                     | Status             |
-| -------------------------- | ------------------ |
-| Project setup              | Completed          |
-| Neon PostgreSQL connection | Completed          |
-| Prisma initial setup       | Completed          |
-| Database schema design     | In Progress        |
-| Global layout and styling  | In Progress        |
-| Navbar and Footer          | Basic UI Completed |
-| Home page                  | Basic UI Completed |
-| Shop page                  | UI In Progress     |
-| Authentication             | Pending            |
-| Cart and Wishlist          | Pending            |
-| Order management           | Pending            |
-| Razorpay integration       | Pending            |
-| Admin dashboard            | Pending            |
+| Module                               | Status             |
+| ------------------------------------ | ------------------ |
+| Project setup                        | Completed          |
+| Neon PostgreSQL connection           | Completed          |
+| Prisma initial setup                 | Completed          |
+| Database schema design               | Completed          |
+| Initial database migration           | Completed          |
+| Database tables creation (28 tables) | Completed          |
+| Custom SQL constraints and indexes   | Completed          |
+| Prisma Client generation             | Completed          |
+| Prisma Client integration            | Pending            |
+| Global layout and styling            | In Progress        |
+| Navbar and Footer                    | Basic UI Completed |
+| Home page                            | Basic UI Completed |
+| Shop page                            | UI In Progress     |
+| Authentication                       | Pending            |
+| Cart and Wishlist                    | Pending            |
+| Order management                     | Pending            |
+| Razorpay integration                 | Pending            |
+| Admin dashboard                      | Pending            |
 
 ## ⚙️ Installation and Setup
 
@@ -171,7 +192,23 @@ Use `.env.example` as a reference.
 
 **Important:** Never upload your actual `.env` file or database credentials to GitHub.
 
-### 5. Start the development server
+### 5. Apply database migrations
+
+```bash
+pnpm exec prisma migrate deploy
+```
+
+This applies pending database migrations to your PostgreSQL database.
+
+### 6. Generate Prisma Client
+
+```bash
+pnpm exec prisma generate
+```
+
+This generates Prisma Client based on your Prisma schema.
+
+### 7. Start the development server
 
 ```bash
 pnpm dev
@@ -202,4 +239,4 @@ The main objective of MoShop is to build a complete, scalable, and secure e-comm
 
 **MoShop – Full-Stack E-commerce Project**
 
-Built with ❤️ using Next.js, React.js, JavaScript, and PostgreSQL.
+Built with ❤️ using Next.js, React.js, JavaScript, PostgreSQL, and Prisma ORM.
