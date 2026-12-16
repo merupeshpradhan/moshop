@@ -64,6 +64,12 @@ enum AddressType {
   OTHER
 }
 
+enum CouponDisplayLocation {
+  HOMEPAGE
+  COUPON_PAGE
+  CHECKOUT
+}
+
 enum PaymentStatus {
   PENDING
   SUCCESS
@@ -88,16 +94,17 @@ model User {
   email         String  @unique
   emailVerified Boolean @default(false)
 
-  role           UserRole        @default(CUSTOMER)
-  cart           Cart?
-  orders         Order[]
-  addresses      Address[]
-  wishlists      Wishlist[]
-  reviews        Review[]
-  couponUsages   CouponUsage[]
-  stockMovements StockMovement[]
-  accounts       Account[]
-  sessions       Session[]
+  role              UserRole         @default(CUSTOMER)
+  cart              Cart?
+  orders            Order[]
+  addresses         Address[]
+  wishlists         Wishlist[]
+  reviews           Review[]
+  couponUsages      CouponUsage[]
+  stockMovements    StockMovement[]
+  accounts          Account[]
+  sessions          Session[]
+  couponAssignments CouponCustomer[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -387,8 +394,8 @@ model Order {
   discountAmount Decimal @default(0) @db.Decimal(12, 2)
   deliveryFee    Decimal @default(0) @db.Decimal(12, 2)
 
-  user         User         @relation(fields: [userId], references: [id], onDelete: Restrict)
-  couponUsages CouponUsage?
+  user         User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  couponUsages CouponUsage[]
   orderItems   OrderItem[]
   payments     Payment[]
   shipments    Shipment[]
@@ -525,10 +532,15 @@ model ReviewImage {
 }
 
 model Coupon {
-  id                 String   @id @default(cuid())
-  code               String   @unique
+  id          String  @id @default(cuid())
+  code        String  @unique
+  name        String
+  description String?
+  imageUrl    String?
+
   discountPercent    Int
   minOrderAmount     Decimal? @db.Decimal(12, 2)
+  maxDiscountAmount  Decimal? @db.Decimal(12, 2)
   maxUsesPerCustomer Int?
 
   startDate DateTime
@@ -537,19 +549,49 @@ model Coupon {
   maxUses   Int
   usedCount Int @default(0)
 
-  isActive Boolean @default(true)
+  isActive         Boolean                 @default(true)
+  isVisible        Boolean                 @default(true)
+  isRestricted     Boolean                 @default(false)
+  displayLocations CouponDisplayLocation[] @default([])
 
-  couponUsages CouponUsage[]
+  couponUsages          CouponUsage[]
+  couponCustomers       CouponCustomer[]
+  combinationsAsCouponA CouponCombination[] @relation("CouponCombinationA")
+  combinationsAsCouponB CouponCombination[] @relation("CouponCombinationB")
+  codeRegistry          CouponCodeRegistry?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model CouponCustomer {
+  couponId String
+  userId   String
+
+  coupon Coupon @relation(fields: [couponId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  assignedAt DateTime @default(now())
+
+  @@id([couponId, userId])
+  @@index([userId])
+}
+
+model CouponCodeRegistry {
+  id       String  @id @default(cuid())
+  code     String  @unique
+  couponId String? @unique
+
+  coupon Coupon? @relation(fields: [couponId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
 }
 
 model CouponUsage {
   id       String @id @default(cuid())
   couponId String
   userId   String
-  orderId  String @unique
+  orderId  String
 
   couponCode     String
   discountAmount Decimal @db.Decimal(12, 2)
@@ -560,5 +602,17 @@ model CouponUsage {
 
   usedAt DateTime @default(now())
 
-  @@index([couponId, userId])
+  @@unique([orderId, couponId])
+}
+
+model CouponCombination {
+  id        String @id @default(cuid())
+  couponAId String
+  couponBId String
+
+  couponA Coupon @relation("CouponCombinationA", fields: [couponAId], references: [id], onDelete: Cascade)
+  couponB Coupon @relation("CouponCombinationB", fields: [couponBId], references: [id], onDelete: Cascade)
+
+  @@unique([couponAId, couponBId])
+  @@index([couponBId])
 }
