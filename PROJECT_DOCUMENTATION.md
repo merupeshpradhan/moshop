@@ -1,6 +1,6 @@
 # 🛍️ MoShop – Project Documentation
 
-This document contains the detailed technical documentation, development plan, database design, business rules, project structure, and implementation progress of the MoShop full-stack e-commerce application.
+This document contains the technical documentation, technology stack, database design, business rules, project architecture, implementation plan, and development progress of the MoShop full-stack e-commerce application.
 
 ---
 
@@ -10,8 +10,10 @@ MoShop is a modern, responsive, full-stack e-commerce web application developed 
 
 The application provides two main interfaces:
 
-1. Customer Interface – Allows customers to browse products, manage carts and wishlists, place orders, and make payments.
-2. Admin Interface – Allows administrators to manage products, categories, brands, customers, orders, inventory, and sales.
+1. **Customer Interface** – Allows customers to browse products, manage carts and wishlists, place orders, and make payments.
+2. **Admin Interface** – Allows administrators to manage products, categories, brands, customers, orders, inventory, coupons, and sales.
+
+The application also includes warehouse staff functionality for inventory management.
 
 # 2. Technology Stack
 
@@ -29,20 +31,25 @@ The application provides two main interfaces:
 - Next.js API Route Handlers
 - Node.js
 - JavaScript
-- JWT
+- JWT Authentication
 - Bcrypt.js
-- Zod
+- Zod Validation
 
 ## Database
 
 - Neon PostgreSQL
 - Prisma ORM 7.10.1
-- Prisma PostgreSQL Adapter
+- Prisma Client 7.10.1
+- Prisma Neon Adapter
 - Neon Serverless Driver
 
 ## Payment Gateway
 
 - Razorpay
+
+## Image Storage
+
+- Cloudinary
 
 ## Package Manager
 
@@ -57,19 +64,20 @@ The application provides two main interfaces:
 
 ## Step 1: Create Next.js Application
 
-Create the project using the Next.js application setup command.
+The project was created using:
 
 ```bash
-pnpm create next-app@latest moshop
+pnpm create next-app@latest moshop --js --tailwind --eslint --app --src-dir --import-alias "@/*"
 ```
 
-Configure the application to use:
+The application uses:
 
 - JavaScript
 - App Router
 - Tailwind CSS
 - ESLint
 - `src/` directory
+- `@/*` import alias
 
 ## Step 2: Navigate to the Project
 
@@ -99,41 +107,44 @@ http://localhost:3000
 
 ## Step 1: Create Neon PostgreSQL Database
 
-- Create a Neon account.
-- Create a PostgreSQL project named MoShop.
-- Select AWS Asia Pacific 1 (Singapore).
-- Use the production branch.
-- Database name: `neondb`.
-- Database role: `neondb_owner`.
+The Neon database was configured with the following details:
 
-## Step 2: Get Database Connection Strings
+- Project name: MoShop
+- Region: AWS Asia Pacific 1 (Singapore)
+- Branch: production
+- Database name: `neondb`
+- Database role: `neondb_owner`
+
+## Step 2: Configure Database Connection Strings
 
 Neon provides two connection strings:
 
-1. Pooled connection string – Used by the application for normal database operations.
-2. Direct connection string – Used for database operations that require a direct connection, such as migrations.
+1. **Pooled connection string** – Used by the application for normal database operations.
+2. **Direct connection string** – Used for database operations such as Prisma migrations.
 
-Keep both connection strings private.
+Both connection strings must remain private.
 
 ## Step 3: Configure Environment Variables
 
-Create `.env` in the project root.
-
-Example:
+The project uses the following environment variables:
 
 ```env
 DATABASE_URL="YOUR_NEON_POOLED_CONNECTION_STRING"
-DIRECT_URL="YOUR_NEON_DIRECT_CONNECTION_STRING"
+DATABASE_URL_UNPOOLED="YOUR_NEON_DIRECT_CONNECTION_STRING"
 ```
 
-Create `.env.example` for sharing the required variable names without exposing credentials.
+The `DATABASE_URL` is used for the application database connection.
+
+The `DATABASE_URL_UNPOOLED` is used by Prisma CLI through `prisma7.config.ts` for migration operations.
+
+Create `.env.example` with placeholder values:
 
 ```env
 DATABASE_URL=""
-DIRECT_URL=""
+DATABASE_URL_UNPOOLED=""
 ```
 
-**Security:** Never commit `.env` to GitHub.
+**Security:** Never commit `.env` or actual database credentials to GitHub.
 
 # 5. Prisma Setup
 
@@ -155,51 +166,164 @@ pnpm add @prisma/client
 pnpm add @prisma/adapter-neon @neondatabase/serverless dotenv
 ```
 
-## Step 4: Initialize Prisma
+## Step 4: Configure Prisma
 
-```bash
-pnpm prisma init --output ../generated/prisma
+The project uses the following Prisma configuration:
+
+- `prisma/schema.prisma` – Defines database models, fields, enums, and relationships.
+- `prisma7.config.ts` – Configures Prisma CLI and the direct database connection.
+- `src/lib/prisma.js` – Prisma Client integration with the Next.js application.
+- `generated/prisma/` – Generated Prisma Client files.
+- `.env` – Stores local environment variables.
+- `prisma/migrations/` – Stores database migration history.
+
+## Step 5: Configure Prisma 7
+
+The Prisma configuration file is:
+
+`prisma7.config.ts`
+
+It specifies the schema location, migration directory, and database connection URL.
+
+## Step 6: Test Database Connection
+
+The initial database connection was tested successfully using a Prisma raw query.
+
+The database connection test returned:
+
+```text
+HTTP 200
 ```
 
-## Step 5: Configure Prisma
+This confirmed that the application could connect to Neon PostgreSQL.
 
-The project uses:
+## Step 7: Validate Prisma Schema
 
-- `prisma/schema.prisma` – Database schema.
-- `prisma7.config.ts` – Prisma 7 configuration.
-- `src/lib/prisma.js` – Prisma client setup.
-- `.env` – Local environment variables.
+The schema was validated successfully using:
 
-The database connection was tested successfully using a Prisma raw query.
+```bash
+pnpm exec prisma validate
+```
 
-The initial database connection test returned HTTP 200.
+## Step 8: Create Initial Migration
 
-**Important:** The initial connection test does not mean the complete application schema has been validated or migrated. The final schema must be reviewed before generating the client and applying migrations.
+The initial migration was created using:
+
+```bash
+pnpm exec prisma migrate dev --name init --create-only
+```
+
+This generated the SQL migration file without applying it to the database.
+
+Migration location:
+
+```text
+prisma/
+└── migrations/
+    └── 20261216055912_init/
+        └── migration.sql
+```
+
+Additional PostgreSQL constraints and indexes were included in the migration SQL.
+
+## Step 9: Apply Migration to Neon
+
+The migration was applied using:
+
+```bash
+pnpm exec prisma migrate deploy
+```
+
+The migration was successfully applied to the Neon PostgreSQL database.
+
+## Step 10: Verify Migration Status
+
+```bash
+pnpm exec prisma migrate status
+```
+
+Result:
+
+```text
+1 migration found in prisma/migrations
+
+Database schema is up to date!
+```
+
+## Step 11: Verify Database Tables
+
+The following SQL query was executed in Neon SQL Editor:
+
+```sql
+SELECT table_name
+FROM information_schema.tables
+WHERE table_schema = 'public'
+ORDER BY table_name;
+```
+
+The query successfully returned **28 database tables**.
+
+## Step 12: Generate Prisma Client
+
+Prisma Client was generated successfully using:
+
+```bash
+pnpm exec prisma generate
+```
+
+Generated output:
+
+```text
+Generated Prisma Client (7.10.1)
+to .\generated\prisma
+```
+
+**Current status:** Prisma Client has been generated. Integration with the Next.js application is the next development task.
 
 # 6. Database Models
 
-The planned database contains the following models.
+The MoShop database currently contains 28 models.
 
-| Model        | Purpose                                       |
-| ------------ | --------------------------------------------- |
-| User         | Stores customer and administrator information |
-| Product      | Stores product details                        |
-| Category     | Stores product categories and subcategories   |
-| Brand        | Stores product brands                         |
-| Cart         | Stores customer cart information              |
-| CartItem     | Stores products added to carts                |
-| Wishlist     | Stores customer wishlist information          |
-| WishlistItem | Stores wishlist products                      |
-| Order        | Stores customer orders                        |
-| OrderItem    | Stores purchased product information          |
-| Payment      | Stores payment details                        |
-| Address      | Stores customer delivery addresses            |
-| Review       | Stores product reviews                        |
-| Coupon       | Stores discount coupon information            |
-
-These models are part of the database design. Each model must be finalized before the first application migration.
+| Model              | Purpose                                                         |
+| ------------------ | --------------------------------------------------------------- |
+| User               | Stores customer, administrator, and warehouse staff information |
+| Account            | Stores linked authentication accounts                           |
+| EmailOtp           | Stores email OTP information                                    |
+| Session            | Manages user sessions and device information                    |
+| Product            | Stores product details                                          |
+| ProductVariant     | Stores product variations, prices, and stock                    |
+| VariantImage       | Stores images associated with product variants                  |
+| StockMovement      | Tracks inventory changes                                        |
+| Category           | Stores product categories and subcategories                     |
+| Brand              | Stores product brands                                           |
+| Cart               | Stores customer cart information                                |
+| CartItem           | Stores selected product variants in carts                       |
+| Wishlist           | Stores customer wishlists                                       |
+| WishlistItem       | Stores wishlist products                                        |
+| Order              | Stores customer orders                                          |
+| OrderItem          | Stores purchased product information                            |
+| Address            | Stores customer delivery addresses                              |
+| Shipment           | Stores shipment information                                     |
+| Payment            | Stores payment transactions                                     |
+| Refund             | Stores refund information                                       |
+| Review             | Stores customer product reviews                                 |
+| ReviewImage        | Stores review images                                            |
+| Coupon             | Stores discount coupon information                              |
+| CouponCustomer     | Stores customer-specific coupon assignments                     |
+| CouponCodeRegistry | Keeps coupon codes reserved                                     |
+| CouponUsage        | Tracks coupon usage                                             |
+| CouponCombination  | Defines coupon combination rules                                |
 
 # 7. Database Relationships
+
+The database uses relational relationships to maintain consistency between records.
+
+## User and Authentication
+
+- A User can have multiple Account records.
+- A User can have multiple Session records.
+- A User can have multiple EmailOtp records.
+- User roles include CUSTOMER, ADMIN, and WAREHOUSE_STAFF.
 
 ## User and Cart
 
@@ -211,15 +335,20 @@ These models are part of the database design. Each model must be finalized befor
 
 - One Cart can contain multiple CartItems.
 - Each CartItem belongs to one Cart.
+- A CartItem references a ProductVariant rather than a Product directly.
+- Each product variant can appear in multiple CartItems.
 - Deleting a Cart automatically deletes its CartItems.
 
-## Product and CartItem
+## Product and ProductVariant
 
-- One Product can appear in multiple CartItems.
-- Each CartItem belongs to one Product.
-- Deleting a Product is restricted while cart items reference it.
+- One Product can have multiple ProductVariants.
+- Every Product must have at least one variant as a business rule.
+- Each ProductVariant belongs to one Product.
+- Each variant has its own SKU, barcode, price, and stock quantity.
+- A ProductVariant can have multiple VariantImage records.
+- Every variant must have at least one image as a business rule.
 
-## Category and Product
+## Product and Category
 
 - One Category can contain multiple Products.
 - Each Product belongs to one Category.
@@ -237,7 +366,60 @@ These models are part of the database design. Each model must be finalized befor
 - A Category can have multiple child Categories.
 - Parent and child Categories use a self-relation.
 
+## ProductVariant and StockMovement
+
+- One ProductVariant can have multiple StockMovement records.
+- Each StockMovement belongs to a ProductVariant.
+- Stock movements record previous stock, new stock, quantity, movement type, and responsible user.
+
+## User and Wishlist
+
+- One User can have multiple Wishlists.
+- Each Wishlist belongs to one User.
+- One Wishlist can contain multiple WishlistItems.
+- Each WishlistItem references a Product.
+
+## Order and OrderItem
+
+- One Order can contain multiple OrderItems.
+- Each OrderItem belongs to one Order.
+- OrderItems preserve purchased product information and price snapshots.
+
+## Order and Payment
+
+- One Order can have multiple Payment records.
+- Each Payment belongs to one Order.
+- Payment records track gateway, status, amount, and transaction information.
+
+## Order and Shipment
+
+- An Order can have shipment information.
+- Shipment records track shipping and delivery status.
+
+## Review and ReviewImage
+
+- One Review can have multiple ReviewImage records.
+- Each Review belongs to a User and Product.
+
+## Coupon Relationships
+
+- Coupons can be assigned to specific customers.
+- CouponUsage tracks successful coupon usage.
+- CouponCodeRegistry reserves coupon codes.
+- CouponCombination stores permitted or restricted coupon combinations.
+
 # 8. Important Business Rules
+
+## User and Authentication Rules
+
+- Customer, Admin, and Warehouse Staff have different permissions.
+- Registration uses email OTP verification.
+- Login supports email OTP authentication.
+- Google login is supported.
+- Multiple active sessions are allowed.
+- Users can log out from individual devices.
+- Passwords must be securely hashed.
+- Sessions must be securely managed.
 
 ## Category Rules
 
@@ -258,10 +440,16 @@ These models are part of the database design. Each model must be finalized befor
 
 - Every product belongs to one category.
 - Every product belongs to one brand.
-- Product price uses Decimal.
+- Every product must have at least one variant.
+- Product variants require size and color.
+- Every variant has a unique SKU.
+- Every variant has a unique generated barcode.
+- Variant price is stored using Decimal.
 - Original price is optional.
-- Stock quantity uses an integer.
-- Product slug must be unique.
+- Stock quantity is maintained separately for each variant.
+- Each variant must have at least one image.
+- Products have a separate cover image.
+- Product slugs must be unique.
 - Products are active by default.
 - Products belonging to inactive categories are hidden from customers.
 - Product records are preserved in the database when hidden.
@@ -270,10 +458,10 @@ These models are part of the database design. Each model must be finalized befor
 
 - Each customer has one cart.
 - A cart can contain multiple cart items.
-- Each cart item belongs to one product.
-- Adding an existing product increases its quantity instead of creating another cart item.
-- The same product cannot appear more than once in the same cart.
-- Removing a product removes only its cart item.
+- Each cart item references a ProductVariant.
+- Adding an existing variant increases its quantity instead of creating another cart item.
+- The same variant cannot appear more than once in the same cart.
+- Removing a product variant removes only its cart item.
 - Cart items are deleted when their cart is deleted.
 - The cart is retained after successful checkout.
 - Purchased cart items are cleared after successful order completion.
@@ -286,13 +474,64 @@ These models are part of the database design. Each model must be finalized befor
 - Stock must be revalidated during checkout.
 - Stock is reduced only after successful order/payment confirmation.
 - Stock updates should use database transactions to prevent overselling.
+- Stock movements must record inventory changes.
+- Admins and Warehouse Staff can manage inventory according to their permissions.
 
 ## Price Rules
 
-- Cart items can store a price snapshot.
+- Product variant prices use Decimal.
+- Original price is optional.
+- Cart items can store price snapshots.
 - The server must validate prices during checkout.
 - Never trust prices submitted by the browser.
-- The final checkout price policy must be consistently implemented.
+- Warehouse Staff cannot directly change product variant prices.
+- Product price change requests require Admin approval. This feature is planned for later implementation.
+
+## Order Rules
+
+- Orders belong to customers.
+- Orders contain one or more order items.
+- Order items preserve purchased product details and prices.
+- Order status follows the defined order workflow.
+- Stock availability must be checked before order confirmation.
+- Payment status must be verified on the server.
+- Order and stock changes must use safe database transactions.
+
+## Payment Rules
+
+- Razorpay is the selected payment gateway.
+- Payment currency is INR.
+- One order can have multiple payment records.
+- Razorpay order ID is required.
+- Razorpay payment ID is optional until available.
+- Payment success must be verified on the server.
+- Refund records track refunded amounts and status.
+- Client-side payment success messages must never be trusted alone.
+
+## Review Rules
+
+- Only customers who purchased and received a product can submit a review.
+- A customer can submit only one review per product.
+- Review comments are required.
+- A review can contain a maximum of five images.
+- New reviews require Admin approval.
+- Admins can respond to reviews.
+- Review statuses include PENDING, APPROVED, and REJECTED.
+
+## Coupon Rules
+
+- Coupons support percentage-based discounts.
+- Minimum order amount is optional.
+- Coupons have start and end dates.
+- Coupons support maximum usage limits.
+- Coupon usage is counted only after successful payment.
+- Coupons are rejected when their usage limit is reached.
+- Deactivated coupons become invalid immediately, including coupons already added to carts.
+- Coupons with usage history cannot be permanently deleted.
+- After the first successful use, only permitted fields such as name and description can be edited.
+- Discount values, dates, and usage limits cannot be changed after the first use.
+- Multiple coupons per order are supported according to coupon combination rules.
+- Coupon codes remain reserved after use.
 
 # 9. Prisma Relationship and Field Notes
 
@@ -313,24 +552,29 @@ These models are part of the database design. Each model must be finalized befor
 | `onDelete: Cascade`  | Automatically deletes dependent records                   |
 | `onDelete: SetNull`  | Sets the foreign key to null when supported               |
 
+Additional PostgreSQL constraints and indexes are maintained in the migration SQL.
+
 # 10. Project Folder Structure
 
-The following is the planned application structure. Some folders and files will be created as development progresses.
+The following represents the current and planned application structure. Some folders and files will be created as development progresses.
 
 ```text
 moshop/
+│
+├── generated/
+│   └── prisma/
+│
+├── prisma/
+│   ├── migrations/
+│   │   └── 20261216055912_init/
+│   │       └── migration.sql
+│   └── schema.prisma
 │
 ├── public/
 │   └── images/
 │       ├── products/
 │       ├── categories/
 │       └── banners/
-│
-├── prisma/
-│   └── schema.prisma
-│
-├── generated/
-│   └── prisma/
 │
 ├── src/
 │   │
@@ -405,7 +649,7 @@ moshop/
 └── README.md
 ```
 
-# 11. Frontend Development
+# 11. Frontend Development Plan
 
 ## Common Layout
 
@@ -438,7 +682,9 @@ moshop/
 - Product images
 - Product name
 - Description
-- Price
+- Product variants
+- Size and color selection
+- Variant price
 - Original price
 - Stock availability
 - Add to Cart
@@ -464,14 +710,13 @@ moshop/
 - Brand management
 - Customer management
 - Order management
+- Inventory management
 - Coupon management
 - Review management
 
 # 12. Backend API Development Plan
 
 The backend will use Next.js API Route Handlers.
-
-Planned API groups:
 
 | API Group         | Responsibility                  |
 | ----------------- | ------------------------------- |
@@ -495,9 +740,15 @@ Planned security implementation:
 
 - JWT-based authentication.
 - Bcrypt.js password hashing.
-- Customer and Admin roles.
+- Email OTP verification for registration.
+- Email OTP authentication for login.
+- Google login.
+- Multiple device sessions.
+- Individual device logout.
+- Customer, Admin, and Warehouse Staff roles.
 - Protected customer routes.
 - Protected admin routes.
+- Protected warehouse staff operations.
 - Server-side input validation using Zod.
 - Secure environment variables.
 - Authorization checks on sensitive APIs.
@@ -521,45 +772,50 @@ Payment verification must happen on the server. Do not trust client-side payment
 
 # 15. Development Progress
 
-| No. | Development Task                  | Status             |
-| --- | --------------------------------- | ------------------ |
-| 1   | Create Next.js application        | Completed          |
-| 2   | Configure project environment     | Completed          |
-| 3   | Install required dependencies     | Completed          |
-| 4   | Create Neon PostgreSQL project    | Completed          |
-| 5   | Configure database connection     | Completed          |
-| 6   | Install Prisma dependencies       | Completed          |
-| 7   | Initialize Prisma                 | Completed          |
-| 8   | Configure Prisma 7                | Completed          |
-| 9   | Create Prisma client setup        | Completed          |
-| 10  | Test database connection          | Completed          |
-| 11  | Design User model                 | In Progress        |
-| 12  | Design Product model              | In Progress        |
-| 13  | Design Category model             | In Progress        |
-| 14  | Design Brand model                | In Progress        |
-| 15  | Design Cart and CartItem models   | In Progress        |
-| 16  | Design remaining database models  | Pending            |
-| 17  | Review complete database schema   | Pending            |
-| 18  | Validate final Prisma schema      | Pending            |
-| 19  | Configure and run first migration | Pending            |
-| 20  | Generate Prisma Client            | Pending            |
-| 21  | Create global application layout  | In Progress        |
-| 22  | Build Navbar and Footer           | Basic UI Completed |
-| 23  | Build Home Page                   | Basic UI Completed |
-| 24  | Build Shop Page                   | UI In Progress     |
-| 25  | Build Product Details Page        | Pending            |
-| 26  | Implement Authentication          | Pending            |
-| 27  | Implement Cart and Wishlist       | Pending            |
-| 28  | Implement Checkout and Orders     | Pending            |
-| 29  | Integrate Razorpay                | Pending            |
-| 30  | Build Admin Dashboard             | Pending            |
-| 31  | Implement Admin Management        | Pending            |
-| 32  | Test Application                  | Pending            |
-| 33  | Deploy Application                | Pending            |
+| No. | Development Task                               | Status             |
+| --- | ---------------------------------------------- | ------------------ |
+| 1   | Create Next.js application                     | Completed          |
+| 2   | Configure project environment                  | Completed          |
+| 3   | Install required dependencies                  | Completed          |
+| 4   | Create Neon PostgreSQL project                 | Completed          |
+| 5   | Configure database connection                  | Completed          |
+| 6   | Install Prisma dependencies                    | Completed          |
+| 7   | Initialize Prisma                              | Completed          |
+| 8   | Configure Prisma 7                             | Completed          |
+| 9   | Create initial Prisma database connection test | Completed          |
+| 10  | Test Neon database connection                  | Completed          |
+| 11  | Design all database models                     | Completed          |
+| 12  | Define database relationships                  | Completed          |
+| 13  | Review database business rules                 | Completed          |
+| 14  | Validate Prisma schema                         | Completed          |
+| 15  | Create initial migration SQL                   | Completed          |
+| 16  | Add custom SQL constraints and indexes         | Completed          |
+| 17  | Apply initial migration to Neon                | Completed          |
+| 18  | Verify migration status                        | Completed          |
+| 19  | Verify database tables (28 tables)             | Completed          |
+| 20  | Generate Prisma Client                         | Completed          |
+| 21  | Integrate Prisma Client with Next.js           | Pending            |
+| 22  | Create global application layout               | In Progress        |
+| 23  | Build Navbar and Footer                        | Basic UI Completed |
+| 24  | Build Home Page                                | Basic UI Completed |
+| 25  | Build Shop Page                                | UI In Progress     |
+| 26  | Build Product Details Page                     | Pending            |
+| 27  | Implement Authentication                       | Pending            |
+| 28  | Implement Cart and Wishlist                    | Pending            |
+| 29  | Implement Checkout and Orders                  | Pending            |
+| 30  | Integrate Razorpay                             | Pending            |
+| 31  | Build Admin Dashboard                          | Pending            |
+| 32  | Implement Admin Management                     | Pending            |
+| 33  | Implement Warehouse Inventory Management       | Pending            |
+| 34  | Implement Product Price Change Requests        | Pending            |
+| 35  | Test Application                               | Pending            |
+| 36  | Deploy Application                             | Pending            |
 
 # 16. Useful Development Commands
 
-Start the development server:
+## Next.js
+
+Start development server:
 
 ```bash
 pnpm dev
@@ -583,29 +839,45 @@ Run ESLint:
 pnpm lint
 ```
 
-Check Prisma CLI:
+## Prisma
+
+Check Prisma CLI version:
 
 ```bash
-pnpm prisma -v
+pnpm exec prisma -v
 ```
 
-Validate Prisma schema after completing it:
+Validate Prisma schema:
 
 ```bash
-pnpm prisma validate
+pnpm exec prisma validate
 ```
 
-Generate Prisma Client after schema review:
+Generate Prisma Client:
 
 ```bash
-pnpm prisma generate
+pnpm exec prisma generate
 ```
 
-Run the first migration only after the final schema and Prisma 7 migration configuration have been reviewed:
+Check migration status:
 
 ```bash
-pnpm prisma migrate dev --name init
+pnpm exec prisma migrate status
 ```
+
+Apply pending migrations:
+
+```bash
+pnpm exec prisma migrate deploy
+```
+
+Create a development migration:
+
+```bash
+pnpm exec prisma migrate dev --name migration_name
+```
+
+**Important:** Review database changes and migration SQL before applying migrations to the production Neon branch. Avoid destructive reset commands on a database containing important data.
 
 # 17. Future Improvements
 
@@ -619,6 +891,7 @@ pnpm prisma migrate dev --name init
 - Responsive admin dashboard
 - Performance optimization
 - Improved security and testing
+- Product price change request and approval workflow
 
 # 18. Project Objective
 
@@ -633,6 +906,7 @@ This project provides practical experience in:
 - Database relationships
 - Authentication and authorization
 - Payment gateway integration
+- Inventory management
 - Admin dashboard development
 - Full-stack application architecture
 - Deployment and testing
@@ -644,5 +918,6 @@ This project provides practical experience in:
 **Frontend:** Next.js, React.js, JavaScript, Tailwind CSS  
 **Backend:** Next.js API Route Handlers, Node.js  
 **Database:** Neon PostgreSQL  
-**ORM:** Prisma  
-**Payment Gateway:** Razorpay
+**ORM:** Prisma 7.10.1  
+**Payment Gateway:** Razorpay  
+**Package Manager:** pnpm
