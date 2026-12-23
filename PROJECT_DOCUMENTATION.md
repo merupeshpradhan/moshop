@@ -572,81 +572,80 @@ moshop/
 │
 ├── public/
 │   └── images/
-│       ├── products/
-│       ├── categories/
-│       └── banners/
+│       └── products/
 │
 ├── src/
 │   │
 │   ├── app/
-│   │   ├── (shop)/
-│   │   │   ├── page.js
-│   │   │   ├── shop/
-│   │   │   ├── products/
-│   │   │   ├── cart/
-│   │   │   ├── wishlist/
-│   │   │   ├── checkout/
-│   │   │   ├── orders/
-│   │   │   └── account/
+│   │   ├── (auth)/
 │   │   │
-│   │   ├── admin/
-│   │   │   ├── dashboard/
+│   │   ├── (store)/
 │   │   │   ├── products/
-│   │   │   ├── categories/
-│   │   │   ├── brands/
-│   │   │   ├── customers/
-│   │   │   ├── orders/
-│   │   │   ├── coupons/
-│   │   │   └── reviews/
+│   │   │   │   └── [slug]/
+│   │   │   │       └── page.jsx
+│   │   │   │
+│   │   │   ├── shop/
+│   │   │   │   └── page.jsx
+│   │   │   │
+│   │   │   ├── layout.jsx
+│   │   │   └── page.jsx
 │   │   │
 │   │   ├── api/
 │   │   │   ├── auth/
-│   │   │   ├── products/
-│   │   │   ├── categories/
-│   │   │   ├── brands/
+│   │   │   │   ├── login/
+│   │   │   │   ├── logout/
+│   │   │   │   └── register/
+│   │   │   │
 │   │   │   ├── cart/
-│   │   │   ├── wishlist/
+│   │   │   ├── categories/
 │   │   │   ├── orders/
 │   │   │   ├── payments/
-│   │   │   ├── addresses/
-│   │   │   ├── reviews/
-│   │   │   └── coupons/
+│   │   │   ├── products/
+│   │   │   ├── test-db/
+│   │   │   │   └── route.js
+│   │   │   └── users/
 │   │   │
+│   │   ├── favicon.ico
 │   │   ├── globals.css
-│   │   ├── layout.js
-│   │   └── page.js
+│   │   └── layout.js
 │   │
 │   ├── components/
 │   │   ├── layout/
-│   │   ├── home/
-│   │   ├── products/
-│   │   ├── cart/
-│   │   ├── wishlist/
-│   │   ├── checkout/
-│   │   ├── admin/
+│   │   │   ├── Container.jsx
+│   │   │   ├── Footer.jsx
+│   │   │   └── Navbar.jsx
+│   │   │
 │   │   └── ui/
 │   │
-│   ├── lib/
-│   │   ├── prisma.js
-│   │   ├── auth.js
-│   │   ├── razorpay.js
-│   │   └── utils.js
+│   ├── contexts/
 │   │
 │   ├── hooks/
-│   ├── context/
-│   ├── services/
-│   ├── validations/
-│   └── utils/
+│   │
+│   ├── lib/
+│   │   └── prisma.js
+│   │
+│   ├── server/
+│   │   ├── auth/
+│   │   ├── db/
+│   │   ├── services/
+│   │   └── validators/
+│   │
+│   └── services/
 │
 ├── .env
 ├── .env.example
 ├── .gitignore
+├── AGENTS.md
+├── eslint.config.mjs
+├── jsconfig.json
+├── next.config.mjs
 ├── package.json
 ├── pnpm-lock.yaml
+├── pnpm-workspace.yaml
 ├── prisma7.config.ts
-├── next.config.js
-├── jsconfig.json
-└── README.md
+├── PROJECT_DOCUMENTATION.md
+├── README.md
+└── skill-lock.json
 ```
 
 # 11. Frontend Development Plan

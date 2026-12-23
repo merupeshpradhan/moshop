@@ -74,37 +74,92 @@ The application also includes an admin dashboard to manage products, categories,
 
 ```text
 moshop/
+│
 ├── generated/
 │   └── prisma/
+│
 ├── prisma/
 │   ├── migrations/
 │   │   └── 20261216055912_init/
 │   │       └── migration.sql
 │   └── schema.prisma
+│
 ├── public/
 │   └── images/
 │       └── products/
+│
 ├── src/
+│   │
 │   ├── app/
-│   │   ├── (shop)/
-│   │   ├── admin/
+│   │   ├── (auth)/
+│   │   │
+│   │   ├── (store)/
+│   │   │   ├── products/
+│   │   │   │   └── [slug]/
+│   │   │   │       └── page.jsx
+│   │   │   │
+│   │   │   ├── shop/
+│   │   │   │   └── page.jsx
+│   │   │   │
+│   │   │   ├── layout.jsx
+│   │   │   └── page.jsx
+│   │   │
 │   │   ├── api/
+│   │   │   ├── auth/
+│   │   │   │   ├── login/
+│   │   │   │   ├── logout/
+│   │   │   │   └── register/
+│   │   │   │
+│   │   │   ├── cart/
+│   │   │   ├── categories/
+│   │   │   ├── orders/
+│   │   │   ├── payments/
+│   │   │   ├── products/
+│   │   │   ├── test-db/
+│   │   │   │   └── route.js
+│   │   │   └── users/
+│   │   │
+│   │   ├── favicon.ico
 │   │   ├── globals.css
-│   │   ├── layout.js
-│   │   └── page.js
+│   │   └── layout.js
+│   │
 │   ├── components/
-│   ├── lib/
+│   │   ├── layout/
+│   │   │   ├── Container.jsx
+│   │   │   ├── Footer.jsx
+│   │   │   └── Navbar.jsx
+│   │   │
+│   │   └── ui/
+│   │
+│   ├── contexts/
+│   │
 │   ├── hooks/
-│   ├── context/
-│   ├── services/
-│   ├── utils/
-│   └── validations/
+│   │
+│   ├── lib/
+│   │   └── prisma.js
+│   │
+│   ├── server/
+│   │   ├── auth/
+│   │   ├── db/
+│   │   ├── services/
+│   │   └── validators/
+│   │
+│   └── services/
+│
+├── .env
 ├── .env.example
 ├── .gitignore
+├── AGENTS.md
+├── eslint.config.mjs
+├── jsconfig.json
+├── next.config.mjs
 ├── package.json
 ├── pnpm-lock.yaml
+├── pnpm-workspace.yaml
 ├── prisma7.config.ts
-└── README.md
+├── PROJECT_DOCUMENTATION.md
+├── README.md
+└── skill-lock.json
 ```
 
 See `PROJECT_DOCUMENTATION.md` for the detailed folder structure and project architecture.
