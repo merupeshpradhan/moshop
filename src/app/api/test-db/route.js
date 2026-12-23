@@ -3,10 +3,6 @@ import { NextResponse } from "next/server";
 
 export async function GET() {
   try {
-    await prisma.$connect();
-
-    console.log("✅ Database connected successfully!");
-
     const result = await prisma.$queryRaw`SELECT 1`;
 
     console.log("✅ Database query successfully:", result);
@@ -20,7 +16,7 @@ export async function GET() {
       { status: 200 },
     );
   } catch (error) {
-    console.error("❌ Database query successfully:", error.message);
+    console.error("❌ Database connection failed:", error.message);
 
     return NextResponse.json(
       {
@@ -29,7 +25,5 @@ export async function GET() {
       },
       { status: 500 },
     );
-  } finally {
-    await prisma.$disconnect();
   }
 }
