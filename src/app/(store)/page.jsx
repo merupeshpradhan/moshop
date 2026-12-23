@@ -147,6 +147,116 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* Promotional Banner Section */}
+      <section className="mx-auto max-w-7xl px-6 pb-20">
+        <div className="flex flex-col items-center justify-between gap-8 rounded-2xl bg-blue-600 px-8 py-12 text-center text-white md:flex-row md:px-16 md:text-left">
+          <div>
+            <p className="mb-3 font-semibold uppercase tracking-wider text-blue-100">
+              Special Offer
+            </p>
+
+            <h2 className="text-3xl font-bold md:text-4xl">
+              Get 20% Off Your First Order
+            </h2>
+
+            <p className="mt-4 max-w-xl leading-7 text-blue-100">
+              Discover amazing products and enjoy special savings on your first
+              purchase at MoShop.
+            </p>
+          </div>
+
+          <Link
+            href="/shop"
+            className="shrink-0 rounded-lg bg-white px-7 py-3 font-semibold text-blue-600 transition hover:bg-blue-50"
+          >
+            Explore Now
+          </Link>
+        </div>
+      </section>
+
+      {/* Why Choose MoShop Section */}
+      <section className="mx-auto max-w-7xl px-6 pb-20">
+        <div className="mb-10 text-center">
+          <h2 className="text-3xl font-bold text-gray-900">
+            Why Choose MoShop?
+          </h2>
+
+          <p className="mt-2 text-gray-600">
+            We make your shopping experience simple and enjoyable.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="rounded-xl border bg-white p-8 text-center">
+            <div className="mb-4 text-5xl">🔒</div>
+
+            <h3 className="text-xl font-semibold text-gray-900">
+              Secure Shopping
+            </h3>
+
+            <p className="mt-3 leading-7 text-gray-600">
+              Shop with confidence through a safe and secure shopping
+              experience.
+            </p>
+          </div>
+
+          <div className="rounded-xl border bg-white p-8 text-center">
+            <div className="mb-4 text-5xl">🚚</div>
+
+            <h3 className="text-xl font-semibold text-gray-900">
+              Fast Delivery
+            </h3>
+
+            <p className="mt-3 leading-7 text-gray-600">
+              Get your favourite products delivered conveniently to your
+              doorstep.
+            </p>
+          </div>
+
+          <div className="rounded-xl border bg-white p-8 text-center">
+            <div className="mb-4 text-5xl">🎧</div>
+
+            <h3 className="text-xl font-semibold text-gray-900">
+              Customer Support
+            </h3>
+
+            <p className="mt-3 leading-7 text-gray-600">
+              We're here to help you with your shopping questions and concerns.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter Section */}
+      <section className="mx-auto max-w-7xl px-6 pb-20">
+        <div className="rounded-2xl bg-gray-100 px-6 py-12 text-center md:px-16">
+          <h2 className="text-3xl font-bold text-gray-900">
+            Subscribe to Our Newsletter
+          </h2>
+
+          <p className="mx-auto mt-3 max-w-xl text-gray-600">
+            Get the latest updates, new arrivals, and special offers directly in
+            your inbox.
+          </p>
+
+          <form className="mx-auto mt-8 flex max-w-lg flex-col gap-3 sm:flex-row">
+            <input
+              type="email"
+              placeholder="Enter your email address"
+              className="min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none focus:border-blue-500"
+            />
+
+            <button
+              type="button"
+              className="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
+            >
+              Subscribe
+            </button>
+          </form>
+          
+        </div>
+      </section>
     </>
   );
 }
