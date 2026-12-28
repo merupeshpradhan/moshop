@@ -16,11 +16,20 @@ const categories = [
 
 export default function ShopContent() {
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [sortOption, setSortOption] = useState("featured");
 
   const filteredProducts =
     selectedCategory === "All"
       ? products
       : products.filter((product) => product.category === selectedCategory);
+
+  const sortedProducts = [...filteredProducts];
+
+  if (sortOption === "price-low") {
+    sortedProducts.sort((a, b) => a.price - b.price);
+  } else if (sortOption === "price-high") {
+    sortedProducts.sort((a, b) => b.price - a.price);
+  }
 
   return (
     <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
@@ -50,11 +59,15 @@ export default function ShopContent() {
         </h2>
 
         {/* Product Toolbar */}
-        <ProductToolbar />
+        <ProductToolbar
+          productCount={filteredProducts.length}
+          sortOption={sortOption}
+          setSortOption={setSortOption}
+        />
 
         <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredProducts.length > 0 ? (
-            filteredProducts.map((product) => (
+          {sortedProducts.length > 0 ? (
+            sortedProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))
           ) : (

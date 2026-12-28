@@ -1,8 +1,12 @@
-export default function ProductToolbar() {
+export default function ProductToolbar({
+  productCount,
+  sortOption,
+  setSortOption,
+}) {
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-center">
       {/* Product Count */}
-      <p className="text-sm text-gray-600">Showing all products</p>
+      <p className="text-sm text-gray-500">Showing {productCount} products</p>
 
       {/* Shorting */}
       <div className="flex items-center gap-2">
@@ -12,8 +16,9 @@ export default function ProductToolbar() {
 
         <select
           id="sort"
+          value={sortOption}
+          onChange={(e) => setSortOption(e.target.value)}
           className="rounded-md border border-gray-300 px-3 py-2 text-sm outline-none focus:border-gray-500"
-          defaultValue="featured"
         >
           <option value="featured">Featured</option>
           <option value="price-low">Price: Low to High</option>
