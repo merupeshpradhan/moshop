@@ -1,5 +1,7 @@
+import ProductCard from "@/components/shop/ProductCard";
 import ProductToolbar from "@/components/shop/ProductToolbar";
 import ShopSidebar from "@/components/shop/ShopSidebar";
+import products from "@/data/products";
 
 export default function page() {
   return (
@@ -27,6 +29,13 @@ export default function page() {
 
           {/* Product Toolbar */}
           <ProductToolbar />
+
+          {/* Product Grid */}
+          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
         </section>
       </div>
     </main>
