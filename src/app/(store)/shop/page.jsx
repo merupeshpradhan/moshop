@@ -1,7 +1,4 @@
-import ProductCard from "@/components/shop/ProductCard";
-import ProductToolbar from "@/components/shop/ProductToolbar";
-import ShopSidebar from "@/components/shop/ShopSidebar";
-import products from "@/data/products";
+import ShopContent from "@/components/shop/ShopContent";
 
 export default function page() {
   return (
@@ -19,25 +16,7 @@ export default function page() {
       <div className="mb-8 text-sm text-gray-500">Home / Shop</div>
 
       {/* Shop Content */}
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
-        {/* Sidebar */}
-        <ShopSidebar />
-
-        {/* Product Area */}
-        <section className="rounded-lg border border-gray-200 p-5 md:col-span-3">
-          <h2 className="text-lg font-semibold text-gray-900">All Products</h2>
-
-          {/* Product Toolbar */}
-          <ProductToolbar />
-
-          {/* Product Grid */}
-          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        </section>
-      </div>
+      <ShopContent />
     </main>
   );
 }

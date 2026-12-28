@@ -6,6 +6,7 @@ const products = [
     image: "/images/products/smartphone.jpg",
     price: 14999,
     originalPrice: 17999,
+    category: "Electronics",
   },
   {
     id: 2,
@@ -14,6 +15,7 @@ const products = [
     image: "/images/products/headphones.jpg",
     price: 2499,
     originalPrice: 2999,
+    category: "Electronics",
   },
   {
     id: 3,
@@ -22,6 +24,7 @@ const products = [
     image: "/images/products/sneakers.jpg",
     price: 1999,
     originalPrice: 2499,
+    category: "Footwear",
   },
   {
     id: 4,
@@ -30,6 +33,8 @@ const products = [
     image: "/images/products/glow-serum.jpg",
     price: 599,
     originalPrice: 799,
+    category: "Beauty",
   },
 ];
+
 export default products;
